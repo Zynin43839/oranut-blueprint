@@ -1,0 +1,49 @@
+WEBVTT
+
+NOTE English captions for rag-diary-demo.mp4. The Thai line is burned into the picture;
+this track carries the English translation for viewers who cannot read Thai.
+
+00:00.000 --> 00:09.800
+RAG-Diary: a diary you can search by meaning.
+
+00:10.000 --> 00:17.600
+An ordinary diary only finds the exact words you typed.
+
+00:18.000 --> 00:25.000
+If those words are gone from your memory, it is as if the entry was never written.
+
+00:25.200 --> 00:31.400
+And when an AI reads your notes, you rarely know where the text goes.
+
+00:31.600 --> 00:35.800
+So the system starts from two rules: search by meaning, and send text out only when the owner agrees.
+
+00:36.400 --> 00:50.000
+Write the day, tag it, and choose how it felt.
+
+00:50.400 --> 01:04.800
+Every entry carries a mood, and an image painted from that mood.
+
+01:05.200 --> 01:19.600
+Ask with the words you remember; the search works on meaning, not on an exact match.
+
+01:20.400 --> 01:33.000
+Five steps: write, embed as a vector, retrieve, answer, and paint.
+
+01:33.400 --> 01:46.000
+Every step that sends text out passes a consent check first, and row level security runs on every table.
+
+01:46.400 --> 01:59.000
+250 quality checks, 108 browser tests, 13 of 13 RLS checks, p95 of 5.5 seconds.
+
+01:59.400 --> 02:11.800
+Another account cannot read, edit, delete or render your entry: 404 on all four paths.
+
+02:12.400 --> 02:25.000
+The limits: the CSP is still report-only, there is no APM, and nothing was measured on a real phone.
+
+02:25.400 --> 02:31.800
+The demo data is synthetic and must never hold private writing.
+
+02:32.400 --> 02:49.800
+Try it: demo@rag-diary.app, with the public password on screen. Full detail at oranut-blueprint.vercel.app/project/rag-diary

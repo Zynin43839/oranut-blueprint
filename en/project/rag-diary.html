@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAG-Diary: a diary you can search by meaning | Oranut Suphatamat</title>
+  <meta name="description" content="A diary that searches by meaning, answers questions from your own entries, and paints each day from its mood, with a demo account, numbers measured against production, and the limits stated plainly." />
+  <link rel="canonical" href="https://oranut-blueprint.vercel.app/en/project/rag-diary" />
+  <link rel="alternate" hreflang="th" href="https://oranut-blueprint.vercel.app/project/rag-diary" />
+  <link rel="alternate" hreflang="en" href="https://oranut-blueprint.vercel.app/en/project/rag-diary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="project">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/en/">
+        <span class="brand-mark">R</span>
+        <span class="brand-text">Oranut Suphatamat</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main menu">
+        <a href="#demo">Demo</a>
+        <a href="#howto">How to use</a>
+        <a href="#video">Video</a>
+        <a href="#security">Security</a>
+        <a href="#limits">Limits</a>
+        <a href="#docs">Documents</a>
+      </nav>
+      <a class="btn btn-ghost nav-cta" href="https://rag-diary-app.vercel.app" target="_blank" rel="noopener">Open the app</a>
+      <a class="btn btn-ghost" href="/project/rag-diary" hreflang="th" lang="th" aria-label="ฉบับภาษาไทย">ไทย</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/en/">← Back to the portfolio</a> · Work · RAG-Diary</p>
+    </div>
+
+    <section class="wrap project-hero">
+      <div>
+        <p class="kicker">Featured project · running in production</p>
+        <h1>A diary you can search by meaning</h1>
+        <p class="hero-lead">
+          Write an entry, then ask about it in plain language. Vector search finds the days that
+          belong together, the assistant answers only from your own writing, and each entry is
+          painted from its mood. Isolation lives in the database through Row Level Security, not in
+          the application code.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://rag-diary-app.vercel.app" target="_blank" rel="noopener">Open the app (demo account)</a>
+          <a class="btn btn-ghost" href="#video">Watch the 3-minute video</a>
+          <a class="btn btn-ghost" href="/assets/media/RAG-Diary-Docs-EN.zip" download>Download the 25 documents</a>
+        </div>
+      </div>
+
+      <aside class="demo-box" id="demo" aria-label="Demo account">
+        <h2>Try it right now</h2>
+        <p>A sample account that already holds six synthetic entries. No sign-up.</p>
+        <dl class="demo-rows">
+          <div class="demo-row">
+            <dt>Email</dt>
+            <dd>demo@rag-diary.app</dd>
+            <dd><button class="copy-btn" type="button" data-copy="demo@rag-diary.app" data-copied-label="Copied" data-failed-label="Select the text">Copy</button></dd>
+          </div>
+          <div class="demo-row">
+            <dt>Password</dt>
+            <dd>StarSpace-demo-2026</dd>
+            <dd><button class="copy-btn" type="button" data-copy="StarSpace-demo-2026" data-copied-label="Copied" data-failed-label="Select the text">Copy</button></dd>
+          </div>
+        </dl>
+        <p class="demo-note">
+          The account is shared with every visitor, so it holds synthetic text only. Everyone sees
+          the same entries and may edit or delete them; a reset command puts the original set back.
+        </p>
+      </aside>
+    </section>
+
+    <section class="metrics wrap" aria-label="Key numbers">
+      <div class="metric"><span class="metric-num">250</span><span class="metric-label">checks green before deploy</span></div>
+      <div class="metric"><span class="metric-num">108</span><span class="metric-label">browser tests (7 engines)</span></div>
+      <div class="metric"><span class="metric-num">13/13</span><span class="metric-label">RLS checks, two accounts</span></div>
+      <div class="metric"><span class="metric-num">5.5 s</span><span class="metric-label">p95 painting an entry at concurrency 5</span></div>
+      <div class="metric"><span class="metric-num">25</span><span class="metric-label">analysis documents</span></div>
+    </section>
+
+    <section class="section wrap" id="origin">
+      <div class="section-head">
+        <p class="kicker">Where it came from</p>
+        <h2>Why the diary has to search by meaning</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            An ordinary diary finds only the words you type exactly. If the words are gone from your
+            memory, it is as if the entry was never written. And once an assistant reads those
+            entries, the writer rarely knows where the text went, when, or for how long it is kept.
+          </p>
+          <p>
+            RAG-Diary starts from both conditions at once: search by meaning, and let text leave the
+            system only when its owner says so. The design therefore began with the question “where
+            can a user's text escape?” and closed those paths one by one before adding features.
+          </p>
+          <p>
+            It was built by one person acting as business analyst, system analyst and developer, so
+            the 25 documents were written alongside the build rather than reconstructed afterwards,
+            and every requirement traces forward to a test case and to code.
+          </p>
+        </div>
+        <aside class="about-card">
+          <p class="card-label">Starting constraints</p>
+          <ul class="plain-list">
+            <li>Find an entry by meaning, not by the exact words</li>
+            <li>Show mood across time, not just a list</li>
+            <li>Let the owner decide whether text is sent out</li>
+            <li>Prove the BA/SA method on a system that actually runs</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="howto">
+      <div class="section-head">
+        <p class="kicker">How to use it</p>
+        <h2>Four steps from one day to an answer from your own memory</h2>
+        <p class="section-sub">Every screenshot below was taken from the running system in the demo account.</p>
+      </div>
+
+      <ol class="steps">
+        <li><strong>Write and tag</strong>Type the day, pick a tag, and pick one feeling (a second one is optional).</li>
+        <li><strong>Save</strong>The entry is stored, and its vector is created when you consent to the AI features.</li>
+        <li><strong>Search or ask</strong>Type what you remember, or ask a full question; the assistant answers only from your entries.</li>
+        <li><strong>See the painting</strong>The image is drawn on the server from the mood values, so the text is never sent out to make a picture.</li>
+      </ol>
+
+      <div class="shot-grid">
+        <figure class="shot-card">
+          <img src="/assets/img/app/composer.png" alt="The composer with a text box, tags and feeling buttons" loading="lazy" />
+          <figcaption>The composer: text, tag, feeling and intensity</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="/assets/img/app/entries.png" alt="A list of entries with mood badges and intensity" loading="lazy" />
+          <figcaption>Entries with their mood badges, for example sadness · mild and fear · medium</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="/assets/img/app/search.png" alt="Semantic search returning four entries, the closest at 74.6 percent" loading="lazy" />
+          <figcaption>Asking for “a day I had to stay in because it was wet outside” returns four entries, the closest at 74.6%, sharing no keyword with the query</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="/assets/img/app/illustration.jpg" alt="An illustration painted from the mood of an entry" loading="lazy" />
+          <figcaption>An entry painted from its mood with skia-canvas, on the server</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="/assets/img/app/chat.png" alt="The chat panel answering a question from the user's entries" loading="lazy" />
+          <figcaption>Chat: the answer cites the user's own entries, not the model's general knowledge</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section wrap" id="video">
+      <div class="section-head">
+        <p class="kicker">Video</p>
+        <h2>The system in three minutes</h2>
+        <p class="section-sub">
+          Origin, use and limits, in the order a client or a reviewer asks about them. No narration:
+          the text on screen is Thai with an English line underneath, and the English captions are a
+          track you can turn on.
+        </p>
+      </div>
+
+      <div class="video-block">
+        <video class="clip" controls preload="metadata" poster="/assets/img/app/poster.jpg" width="1920" height="1080">
+          <source src="/assets/media/rag-diary-demo.mp4" type="video/mp4" />
+          <track kind="captions" src="/assets/media/rag-diary-demo.en.vtt" srclang="en" label="English" default />
+          Your browser does not support video.
+        </video>
+        <p class="media-caption">2:50 · 1080p · no narration, a quiet music bed</p>
+        <ul class="chapter-list">
+          <li><span>0:00</span>Origin</li>
+          <li><span>0:10</span>Problem</li>
+          <li><span>0:36</span>Writing and storing</li>
+          <li><span>1:20</span>Architecture</li>
+          <li><span>1:46</span>Security</li>
+          <li><span>2:12</span>Limits and how to try it</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap" id="security">
+      <div class="section-head">
+        <p class="kicker">Security</p>
+        <h2>Claims decided by a status code</h2>
+        <p class="section-sub">
+          Tested against production with two real accounts and an anonymous client. Every row in the
+          table is a measurement, not a reading of the code.
+        </p>
+      </div>
+
+      <div class="evidence-grid">
+        <article class="fact">
+          <p class="card-label">Isolation lives in the database</p>
+          <p>Row Level Security on every table, every policy bound to <code>auth.uid()</code>. Account B cannot read, update, delete or render account A's entry; all four paths answer 404.</p>
+        </article>
+        <article class="fact">
+          <p class="card-label">The browser holds no token</p>
+          <p>The session sits in <code>HttpOnly; Secure; SameSite=Lax</code> cookies, and the API is reached through the same origin as the page.</p>
+        </article>
+        <article class="fact">
+          <p class="card-label">Consent before text leaves</p>
+          <p>Embedding, chat, summaries and AI images run only after the reader accepts the consent dialog, and the consent can be withdrawn.</p>
+        </article>
+        <article class="fact">
+          <p class="card-label">Logs and errors carry no content</p>
+          <p>Diary text is never written to the log, an error body is a code plus a neutral sentence, and provider messages are truncated at 160 characters.</p>
+        </article>
+      </div>
+
+      <div class="table-scroll"><table class="stack-table proof-table">
+        <caption class="card-note" style="text-align:left; padding: 10px 0;">Table 1 - security checks against production, 27 November 2026</caption>
+        <thead>
+          <tr><th scope="col">Check</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">B reads / updates / deletes / renders A's entry</th><td>404 on all four paths, and A's entry is unchanged</td></tr>
+          <tr><th scope="row">12 private routes with no session</th><td>401 (logout answers 200 by design)</td></tr>
+          <tr><th scope="row">A write from a foreign origin</th><td>403</td></tr>
+          <tr><th scope="row">RLS across two accounts, including search and rate limits</th><td>13/13</td></tr>
+          <tr><th scope="row">Text in a request that fails validation</th><td>absent from the log (verified with a marker on production)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="section wrap" id="architecture">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2>The five steps of the pipeline, and what runs them</h2>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-card">
+          <span class="method-num">01</span>
+          <h3>Write and store</h3>
+          <p>Text, tag, feeling and intensity go into PostgreSQL with a <code>user_id</code> that binds the row to its owner.</p>
+        </article>
+        <article class="method-card">
+          <span class="method-num">02</span>
+          <h3>Embed</h3>
+          <p>gemini-embedding-001 at 1,536 dimensions, stored in a pgvector <code>vector(1536)</code> column.</p>
+        </article>
+        <article class="method-card">
+          <span class="method-num">03</span>
+          <h3>Retrieve</h3>
+          <p>HNSW cosine similarity with <code>ef_search = 100</code>, blended with keyword scores when a query needs both.</p>
+        </article>
+        <article class="method-card">
+          <span class="method-num">04</span>
+          <h3>Generate</h3>
+          <p>gemini-3.5-flash answers from the retrieved rows only, not from the model's general knowledge.</p>
+        </article>
+      </div>
+
+      <div class="table-scroll"><table class="stack-table">
+        <caption class="card-note" style="text-align:left; padding: 10px 0;">Table 2 - the layers and what each one is responsible for</caption>
+        <thead>
+          <tr><th scope="col">Layer</th><th scope="col">Technology</th><th scope="col">Responsibility</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Web</th><td>Next.js 16, React 19, Tailwind 4</td><td>Writing, search, chat, and forwarding requests through one origin</td></tr>
+          <tr><th scope="row">API</th><td>Elysia on the Node runtime (Vercel)</td><td>Authorisation, rate limits, calls to the AI provider, and rendering</td></tr>
+          <tr><th scope="row">Database</th><td>Supabase PostgreSQL 15 + pgvector</td><td>Rows under RLS, the HNSW index, the search functions and the rate-limit counters</td></tr>
+          <tr><th scope="row">AI</th><td>Google Gemini</td><td>Vectors, answers, summaries and AI images, only after consent</td></tr>
+          <tr><th scope="row">Illustration</th><td>skia-canvas</td><td>Painted from the mood values on the server; no text leaves the app</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="section wrap" id="limits">
+      <div class="section-head">
+        <p class="kicker">Limits</p>
+        <h2>What this system still cannot do</h2>
+      </div>
+
+      <aside class="honest-note">
+        <p class="card-label">Stated before anyone asks</p>
+        <ul class="plain-list">
+          <li><strong>The CSP is still Report-Only.</strong> Enforcing it with a nonce stopped the prerendered pages from hydrating, so the decision is recorded rather than forced.</li>
+          <li><strong>There is no APM.</strong> Failures are read from function logs and the uptime probe; there is no per-route latency dashboard.</li>
+          <li><strong>The AI provider's free tier</strong> makes some questions slow or unanswered. The interface says so and offers to keep the entry instead.</li>
+          <li><strong>Browser coverage is engine emulation.</strong> Nothing was measured on a physical phone or with a screen reader.</li>
+          <li><strong>The demo data is synthetic.</strong> It is not real user writing, and the account must never be used for private text.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section wrap" id="docs">
+      <div class="section-head">
+        <p class="kicker">Documents and code</p>
+        <h2>Check it from the source</h2>
+        <p class="section-sub">
+          The repository link lives on this page only, so the portfolio does not keep several copies
+          of the same story.
+        </p>
+      </div>
+
+      <div class="project-actions">
+        <a class="btn btn-primary" href="https://rag-diary-app.vercel.app" target="_blank" rel="noopener">Open the app</a>
+        <a class="btn btn-ghost" href="https://github.com/Zynin43839/rag-diary" target="_blank" rel="noopener">Code on GitHub</a>
+        <a class="btn btn-ghost" href="/assets/docs/D-01-CASE-STUDY.pdf" target="_blank" rel="noopener">Case study (PDF)</a>
+        <a class="btn btn-ghost" href="/assets/docs/D-05-SRS.pdf" target="_blank" rel="noopener">SRS (PDF)</a>
+        <a class="btn btn-ghost" href="/assets/media/deck-en.html" target="_blank" rel="noopener">22-slide deck</a>
+        <a class="btn btn-ghost" href="/assets/media/RAG-Diary-Docs-EN.zip" download>25 documents (ZIP)</a>
+      </div>
+
+      <p class="section-sub" style="margin-top: 22px;">
+        The full set sits in the <a href="/en/#docs">document library</a> with Thai and English PDFs.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> Oranut Suphatamat · BA / SA portfolio</p>
+      <p><a href="/en/">Portfolio</a> · <a href="/project/rag-diary" hreflang="th" lang="th">ไทย</a></p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -104,3 +104,30 @@
     if (event.key === 'Escape' && modal.classList.contains('is-open')) shut();
   });
 })();
+
+// demo credentials: one click copies, the label confirms it worked
+(() => {
+  const buttons = document.querySelectorAll('[data-copy]');
+  if (!buttons.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy') || '';
+      const doneLabel = btn.getAttribute('data-copied-label') || 'Copied';
+      const original = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(value);
+        btn.textContent = doneLabel;
+        btn.disabled = true;
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.disabled = false;
+        }, 1800);
+      } catch {
+        // Clipboard blocked (older browser, no permission): the value is on screen
+        // and selectable, so say so instead of pretending the copy happened.
+        btn.textContent = btn.getAttribute('data-failed-label') || 'Select the text';
+      }
+    });
+  });
+})();
