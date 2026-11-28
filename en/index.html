@@ -117,11 +117,20 @@
 
       <div class="project-grid">
         <div class="project-media">
-          <video class="clip" controls preload="metadata" poster="../assets/img/poster.png">
-            <source src="../assets/media/clip.mp4" type="video/mp4" />
+          <video class="clip" controls preload="metadata" poster="/assets/img/app/poster.jpg">
+            <source src="/assets/media/rag-diary-demo.mp4" type="video/mp4" />
+            <track kind="captions" src="/assets/media/rag-diary-demo.en.vtt" srclang="en" label="English" default />
             Your browser does not support video.
           </video>
-          <p class="media-caption">30-second project clip (with a quiet soundtrack)</p>
+          <p class="media-caption">2:50 introduction · no narration, a quiet music bed, English captions</p>
+          <ul class="chapter-list">
+            <li><span>0:00</span>Origin</li>
+            <li><span>0:10</span>Problem</li>
+            <li><span>0:36</span>Writing</li>
+            <li><span>1:20</span>Architecture</li>
+            <li><span>1:46</span>Security</li>
+            <li><span>2:12</span>Limits</li>
+          </ul>
         </div>
 
         <div class="project-facts">
@@ -142,11 +151,11 @@
             </ul>
           </div>
           <div class="fact">
-            <p class="card-label">Outcome</p>
+            <p class="card-label">Measured outcome</p>
             <ul class="plain-list">
-              <li>A system covering all 15 functional requirements</li>
-              <li>25 documents with 100% traceability</li>
-              <li>AI consent that is live and can be withdrawn</li>
+              <li>250 quality checks green before every deploy</li>
+              <li>108 browser tests against production, and 13 of 13 RLS checks</li>
+              <li>All 15 functional requirements covered, with 100% traceability</li>
             </ul>
           </div>
         </div>
@@ -185,34 +194,109 @@
         </article>
       </div>
 
-      <div class="evidence-grid">
+      <div class="section-head" style="margin-top: 46px;">
+        <p class="kicker">Try it yourself</p>
+        <h2>A demo account, open with no sign-up</h2>
+        <p class="section-sub">
+          The sample account already holds six synthetic entries. Every screenshot below was taken
+          from the running system in that account.
+        </p>
+      </div>
+
+      <div class="demo-box" style="max-width: 720px;">
+        <dl class="demo-rows" style="margin-top: 0;">
+          <div class="demo-row">
+            <dt>Email</dt>
+            <dd>demo@rag-diary.app</dd>
+            <dd><button class="copy-btn" type="button" data-copy="demo@rag-diary.app" data-copied-label="Copied" data-failed-label="Select the text">Copy</button></dd>
+          </div>
+          <div class="demo-row">
+            <dt>Password</dt>
+            <dd>StarSpace-demo-2026</dd>
+            <dd><button class="copy-btn" type="button" data-copy="StarSpace-demo-2026" data-copied-label="Copied" data-failed-label="Select the text">Copy</button></dd>
+          </div>
+        </dl>
+        <p class="demo-note">
+          The account is shared with every visitor, so it holds synthetic text only and can be reset
+          to the original set. Never use it for private writing.
+        </p>
+        <p style="margin-top: 16px;">
+          <a class="btn btn-primary" href="https://rag-diary-app.vercel.app" target="_blank" rel="noopener">Open the app</a>
+        </p>
+      </div>
+
+      <ol class="steps" style="margin-top: 26px;">
+        <li><strong>Write and tag</strong>Type the day, pick a tag and one feeling (a second one is optional).</li>
+        <li><strong>Save</strong>The entry is stored and its vector is created when you consent to the AI features.</li>
+        <li><strong>Search or ask</strong>Type what you remember, or ask a question; the answer comes from your entries only.</li>
+        <li><strong>See the painting</strong>The image is drawn on the server from the mood values, so no text is sent out to make it.</li>
+      </ol>
+
+      <div class="shot-grid">
         <figure class="shot-card">
-          <img src="../assets/img/app-home.png" alt="RAG-Diary home screen" loading="lazy" />
-          <figcaption>The real interface, in Thai and English</figcaption>
+          <img src="/assets/img/app/composer.png" alt="The composer with a text box, tags and feeling buttons" loading="lazy" />
+          <figcaption>The composer: text, tag, feeling and intensity</figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="../assets/img/app-search.png" alt="Semantic search and chat screen" loading="lazy" />
-          <figcaption>Search by meaning and talk to the entries</figcaption>
+          <img src="/assets/img/app/entries.png" alt="A list of entries with mood badges and intensity" loading="lazy" />
+          <figcaption>Entries with their mood badges, for example sadness · mild and fear · medium</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="/assets/img/app/search.png" alt="Semantic search returning four entries, the closest at 74.6 percent" loading="lazy" />
+          <figcaption>Asking for “a day I had to stay in because it was wet outside” returns four entries, the closest at 74.6%, sharing no keyword with the query</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="/assets/img/app/illustration.jpg" alt="An illustration painted from the mood of an entry" loading="lazy" />
+          <figcaption>An entry painted from its mood with skia-canvas, on the server</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="/assets/img/app/chat.png" alt="The chat panel answering a question from the user's entries" loading="lazy" />
+          <figcaption>Chat: the answer cites the user's own entries, not the model's general knowledge</figcaption>
         </figure>
       </div>
 
+      <div class="section-head" style="margin-top: 46px;">
+        <p class="kicker">Security</p>
+        <h2>Claims decided by a status code</h2>
+        <p class="section-sub">
+          Tested against production with two real accounts and an anonymous client. Every row is a
+          measurement, not a reading of the code.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="stack-table proof-table">
+          <caption class="card-note" style="text-align:left; padding: 10px 0;">Table 1 - security checks against production, 27 November 2026</caption>
+          <thead>
+            <tr><th scope="col">Check</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">B reads / updates / deletes / renders A's entry</th><td>404 on all four paths, and A's entry is unchanged</td></tr>
+            <tr><th scope="row">12 private routes with no session</th><td>401 (logout answers 200 by design)</td></tr>
+            <tr><th scope="row">A write from a foreign origin</th><td>403</td></tr>
+            <tr><th scope="row">RLS across two accounts, including search and rate limits</th><td>13/13</td></tr>
+            <tr><th scope="row">Text in a request that fails validation</th><td>absent from the log (verified with a marker on production)</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <div class="project-actions">
-        <a class="btn btn-primary" href="/en/project/rag-diary">Read the full page: demo, walkthrough, limits</a>
-        <a class="btn btn-ghost" href="../assets/media/deck-en.html" target="_blank" rel="noopener">Open the 22-slide deck</a>
-        <a class="btn btn-ghost" href="../assets/media/RAG-Diary-Docs-EN.zip" download>Download all 25 documents</a>
-        <a class="btn btn-ghost" href="https://rag-diary-app.vercel.app" target="_blank" rel="noopener">Open the live app (demo)</a>
+        <a class="btn btn-primary" href="https://rag-diary-app.vercel.app" target="_blank" rel="noopener">Open the app (demo account)</a>
+        <a class="btn btn-ghost" href="https://github.com/Zynin43839/rag-diary" target="_blank" rel="noopener">Code on GitHub</a>
+        <a class="btn btn-ghost" href="../assets/media/deck-en.html" target="_blank" rel="noopener">22-slide deck</a>
+        <a class="btn btn-ghost" href="../assets/docs/D-01-CASE-STUDY.pdf" target="_blank" rel="noopener">Case study (PDF)</a>
+        <a class="btn btn-ghost" href="../assets/media/RAG-Diary-Docs-EN.zip" download>25 documents (ZIP)</a>
       </div>
 
       <aside class="honest-note">
         <p class="card-label">Honest limitations</p>
-        <p>
-          One developer carried this out under simulated roles, so the figures come from testing the
-          running system rather than from field research with a large group of users. Nothing was
-          measured on a physical phone or with a screen reader, the CSP is still Report-Only, and the
-          AI provider's free tier makes some questions slow. Every limitation and its reason sits on
-          the <a href="/en/project/rag-diary#limits">full project page</a>.
-        </p>
+        <ul class="plain-list" style="margin-top: 6px;">
+          <li><strong>The CSP is still Report-Only.</strong> Enforcing it with a nonce stopped the prerendered pages from hydrating, so the reason is recorded instead of forced.</li>
+          <li><strong>There is no APM.</strong> Failures are read from function logs and the uptime probe; there is no per-route latency dashboard.</li>
+          <li><strong>The AI provider's free tier</strong> makes some questions slow or unanswered; the interface says so and offers to keep the entry instead.</li>
+          <li><strong>Browser coverage is engine emulation.</strong> Nothing was measured on a physical phone or with a screen reader.</li>
+          <li><strong>The demo data is synthetic.</strong> It is not real user writing, and the account must never hold private text.</li>
+        </ul>
       </aside>
     </section>
 
@@ -279,6 +363,22 @@
           <h3>Every decision recorded</h3>
           <p>Ten decision records naming the alternatives considered and why they lost.</p>
         </article>
+      </div>
+
+      <div class="table-scroll" style="margin-top: 26px;">
+        <table class="stack-table">
+          <caption class="card-note" style="text-align:left; padding: 10px 0;">Table 2 - the layers and what each one is responsible for (the deployed system)</caption>
+          <thead>
+            <tr><th scope="col">Layer</th><th scope="col">Technology</th><th scope="col">Responsibility</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Web</th><td>Next.js 16, React 19, Tailwind 4</td><td>Writing, search, chat, and forwarding requests through one origin</td></tr>
+            <tr><th scope="row">API</th><td>Elysia on the Node runtime (Vercel)</td><td>Authorisation, rate limits, calls to the AI provider, and rendering</td></tr>
+            <tr><th scope="row">Database</th><td>Supabase PostgreSQL 15 + pgvector</td><td>Rows under RLS, the HNSW index, the search functions and the rate-limit counters</td></tr>
+            <tr><th scope="row">AI</th><td>Google Gemini</td><td>Vectors, answers, summaries and AI images, only after consent</td></tr>
+            <tr><th scope="row">Illustration</th><td>skia-canvas</td><td>Painted from the mood values on the server; no text leaves the app</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <p class="section-sub" style="margin-top: 22px;">All 11 documents for this half are in the list below (D-10 to D-20) and in the same ZIP.</p>
@@ -378,6 +478,12 @@
         <p class="kicker">Document library</p>
         <h2>25 documents, split into two clearly labelled halves</h2>
         <p class="section-sub">Every document exists in Thai and English, opens in the browser, and the whole set is in one ZIP.</p>
+        <div class="project-actions" style="margin-top: 18px;">
+          <a class="btn btn-ghost" href="https://github.com/Zynin43839/rag-diary" target="_blank" rel="noopener">Code on GitHub</a>
+          <a class="btn btn-ghost" href="../assets/docs/D-01-CASE-STUDY.pdf" target="_blank" rel="noopener">Case study (PDF)</a>
+          <a class="btn btn-ghost" href="../assets/docs/D-05-SRS.pdf" target="_blank" rel="noopener">SRS (PDF)</a>
+          <a class="btn btn-ghost" href="../assets/media/deck-en.html" target="_blank" rel="noopener">22-slide deck</a>
+        </div>
       </div>
       <div class="doc-half">
         <div class="doc-half-head">

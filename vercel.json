@@ -2,6 +2,28 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/project/rag-diary",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/project/rag-diary.html",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/en/project/rag-diary",
+      "destination": "/en/#work",
+      "permanent": true
+    },
+    {
+      "source": "/en/project/rag-diary.html",
+      "destination": "/en/#work",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/media/(.*)",

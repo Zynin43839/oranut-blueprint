@@ -313,6 +313,8 @@ code {
 
 .clip {
   width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius);
   border: 1px solid var(--ink);
   background: #000;
