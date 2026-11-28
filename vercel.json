@@ -5,22 +5,22 @@
   "redirects": [
     {
       "source": "/project/rag-diary",
-      "destination": "/#work",
+      "destination": "/#rag-diary",
       "permanent": true
     },
     {
       "source": "/project/rag-diary.html",
-      "destination": "/#work",
+      "destination": "/#rag-diary",
       "permanent": true
     },
     {
       "source": "/en/project/rag-diary",
-      "destination": "/en/#work",
+      "destination": "/en/#rag-diary",
       "permanent": true
     },
     {
       "source": "/en/project/rag-diary.html",
-      "destination": "/en/#work",
+      "destination": "/en/#rag-diary",
       "permanent": true
     }
   ],
