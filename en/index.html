@@ -22,7 +22,7 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main menu">
         <a href="#about">About</a>
-        <a href="#rag-diary">Work</a>
+        <a href="#projects">Work</a>
         <a href="#design">Design</a>
         <a href="#experience">Experience</a>
         <a href="#method">Method</a>
@@ -47,7 +47,7 @@
           and the privacy boundary.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#rag-diary">See the RAG-Diary project</a>
+          <a class="btn btn-primary" href="/en/work/rag-diary">See the RAG-Diary project</a>
           <a class="btn btn-ghost" href="../assets/media/RAG-Diary-Docs-EN.zip" download>Download the document set (ZIP)</a>
         </div>
       </div>
@@ -105,285 +105,36 @@
       </div>
     </section>
 
-    <section class="section wrap" id="rag-diary">
-      <!-- legacy anchor: links shared before the section was named after the project -->
-      <span id="work" aria-hidden="true" style="display:block;position:relative;top:-84px;height:0"></span>
+    <section class="section wrap" id="projects">
       <div class="section-head">
-        <p class="kicker">Featured project</p>
-        <h2>RAG-Diary: a private diary you can search and talk to with AI</h2>
-        <p class="section-sub">
-          A self-initiated project delivered end to end, covering the business analyst, system analyst and
-          developer roles, to show that BA/SA thinking holds up on a system that actually runs.
-        </p>
+        <p class="kicker">Projects</p>
+        <h2>Work I actually built</h2>
+        <p class="section-sub">Every project has its own page: a film, screenshots from the running system, measured numbers and the limits in full.</p>
       </div>
 
-      <div class="project-grid">
-        <div class="project-media">
-          <video class="clip" controls preload="metadata" poster="/assets/img/app/poster.jpg">
-            <source src="/assets/media/rag-diary-demo.mp4" type="video/mp4" />
-            <track kind="captions" src="/assets/media/rag-diary-demo.en.vtt" srclang="en" label="English" default />
-            Your browser does not support video.
-          </video>
-          <p class="media-caption">2:50 introduction · no narration, a quiet music bed, English captions</p>
-          <ul class="chapter-list">
-            <li><span>0:00</span>Origin</li>
-            <li><span>0:10</span>Problem</li>
-            <li><span>0:36</span>Writing</li>
-            <li><span>1:20</span>Architecture</li>
-            <li><span>1:46</span>Security</li>
-            <li><span>2:12</span>Limits</li>
-          </ul>
+      <article class="card project-card">
+        <p class="card-label">Featured project · 2026</p>
+        <h3><a href="/en/work/rag-diary">RAG-Diary</a></h3>
+        <p class="project-card__lead">A private diary that searches by meaning, talks back from your own entries and paints each day from its mood. Isolation lives in the database.</p>
+        <div class="metrics project-card__metrics">
+        <div class="metric">
+          <span class="metric-num">250</span>
+          <span class="metric-label">checks before deploy</span>
         </div>
-
-        <div class="project-facts">
-          <div class="fact">
-            <p class="card-label">Problem</p>
-            <ul class="plain-list">
-              <li>Entries scattered across apps; exact-word search misses them</li>
-              <li>No view of mood over time</li>
-              <li>Personal data not controlled by its owner</li>
-            </ul>
-          </div>
-          <div class="fact">
-            <p class="card-label">What I did</p>
-            <ul class="plain-list">
-              <li>Elicited requirements and defined testable acceptance criteria</li>
-              <li>Designed the architecture, the data model and the privacy paths</li>
-              <li>Planned testing, acceptance and change control</li>
-            </ul>
-          </div>
-          <div class="fact">
-            <p class="card-label">Measured outcome</p>
-            <ul class="plain-list">
-              <li>250 quality checks green before every deploy</li>
-              <li>108 browser tests against production, and 13 of 13 RLS checks</li>
-              <li>All 15 functional requirements covered, with 100% traceability</li>
-            </ul>
-          </div>
+        <div class="metric">
+          <span class="metric-num">108</span>
+          <span class="metric-label">browser tests</span>
         </div>
-      </div>
-
-      <div class="roles">
-        <article class="role-card">
-          <h3>Discovery</h3>
-          <p>Simulated interviews with 9 stakeholder groups produced 6 pain points and 7 gaps, each linked to a requirement.</p>
-          <p class="role-doc">D-02 · D-03 · D-04</p>
-        </article>
-        <article class="role-card">
-          <h3>Requirements</h3>
-          <p>15 requirements with Given/When/Then criteria, 10 user stories, 6 use cases and 10 business rules.</p>
-          <p class="role-doc">D-05 · D-06 · D-07 · D-08</p>
-        </article>
-        <article class="role-card">
-          <h3>Modelling</h3>
-          <p>Swimlanes, C4 at three levels, an ERD with RLS, two DFD levels and 6 message sequences.</p>
-          <p class="role-doc">D-10 · D-11 · D-12 · D-13 · D-14</p>
-        </article>
-        <article class="role-card">
-          <h3>Design</h3>
-          <p>An API contract with 15 endpoints, 7 screen wireframes and 11 architecture decision records.</p>
-          <p class="role-doc">D-15 · D-16 · D-17</p>
-        </article>
-        <article class="role-card">
-          <h3>Quality assurance</h3>
-          <p>8 measurable quality requirements, a register of 11 risks and a test plan with 24 cases.</p>
-          <p class="role-doc">D-18 · D-19 · D-20 · D-21</p>
-        </article>
-        <article class="role-card">
-          <h3>Delivery</h3>
-          <p>A three-release plan, 10 change requests and a central glossary.</p>
-          <p class="role-doc">D-22 · D-23 · D-24</p>
-        </article>
-      </div>
-
-      <div class="section-head" style="margin-top: 46px;">
-        <p class="kicker">Try it yourself</p>
-        <h2>A demo account, open with no sign-up</h2>
-        <p class="section-sub">
-          The sample account already holds six synthetic entries. Every screenshot below was taken
-          from the running system in that account.
-        </p>
-      </div>
-
-      <div class="demo-box" style="max-width: 720px;">
-        <dl class="demo-rows" style="margin-top: 0;">
-          <div class="demo-row">
-            <dt>Email</dt>
-            <dd>demo@rag-diary.app</dd>
-            <dd><button class="copy-btn" type="button" data-copy="demo@rag-diary.app" data-copied-label="Copied" data-failed-label="Select the text">Copy</button></dd>
-          </div>
-          <div class="demo-row">
-            <dt>Password</dt>
-            <dd>StarSpace-demo-2026</dd>
-            <dd><button class="copy-btn" type="button" data-copy="StarSpace-demo-2026" data-copied-label="Copied" data-failed-label="Select the text">Copy</button></dd>
-          </div>
-        </dl>
-        <p class="demo-note">
-          The account is shared with every visitor, so it holds synthetic text only and can be reset
-          to the original set. Never use it for private writing.
-        </p>
-        <p style="margin-top: 16px;">
-          <a class="btn btn-primary" href="https://rag-diary-app.vercel.app" target="_blank" rel="noopener">Open the app</a>
-        </p>
-      </div>
-
-      <ol class="steps" style="margin-top: 26px;">
-        <li><strong>Write and tag</strong>Type the day, pick a tag and one feeling (a second one is optional).</li>
-        <li><strong>Save</strong>The entry is stored and its vector is created when you consent to the AI features.</li>
-        <li><strong>Search or ask</strong>Type what you remember, or ask a question; the answer comes from your entries only.</li>
-        <li><strong>See the painting</strong>The image is drawn on the server from the mood values, so no text is sent out to make it.</li>
-      </ol>
-
-      <div class="shot-grid">
-        <figure class="shot-card">
-          <img src="/assets/img/app/composer.png" alt="The composer with a text box, tags and feeling buttons" loading="lazy" />
-          <figcaption>The composer: text, tag, feeling and intensity</figcaption>
-        </figure>
-        <figure class="shot-card">
-          <img src="/assets/img/app/entries.png" alt="A list of entries with mood badges and intensity" loading="lazy" />
-          <figcaption>Entries with their mood badges, for example sadness · mild and fear · medium</figcaption>
-        </figure>
-        <figure class="shot-card">
-          <img src="/assets/img/app/search.png" alt="Semantic search returning four entries, the closest at 74.6 percent" loading="lazy" />
-          <figcaption>Asking for “a day I had to stay in because it was wet outside” returns four entries, the closest at 74.6%, sharing no keyword with the query</figcaption>
-        </figure>
-        <figure class="shot-card">
-          <img src="/assets/img/app/illustration.jpg" alt="An illustration painted from the mood of an entry" loading="lazy" />
-          <figcaption>An entry painted from its mood with skia-canvas, on the server</figcaption>
-        </figure>
-        <figure class="shot-card">
-          <img src="/assets/img/app/chat.png" alt="The chat panel answering a question from the user's entries" loading="lazy" />
-          <figcaption>Chat: the answer cites the user's own entries, not the model's general knowledge</figcaption>
-        </figure>
-      </div>
-
-      <div class="section-head" style="margin-top: 46px;">
-        <p class="kicker">Security</p>
-        <h2>Claims decided by a status code</h2>
-        <p class="section-sub">
-          Tested against production with two real accounts and an anonymous client. Every row is a
-          measurement, not a reading of the code.
-        </p>
-      </div>
-
-      <div class="table-scroll">
-        <table class="stack-table proof-table">
-          <caption class="card-note" style="text-align:left; padding: 10px 0;">Table 1 - security checks against production, 27 November 2026</caption>
-          <thead>
-            <tr><th scope="col">Check</th><th scope="col">Result</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">B reads / updates / deletes / renders A's entry</th><td>404 on all four paths, and A's entry is unchanged</td></tr>
-            <tr><th scope="row">12 private routes with no session</th><td>401 (logout answers 200 by design)</td></tr>
-            <tr><th scope="row">A write from a foreign origin</th><td>403</td></tr>
-            <tr><th scope="row">RLS across two accounts, including search and rate limits</th><td>13/13</td></tr>
-            <tr><th scope="row">Text in a request that fails validation</th><td>absent from the log (verified with a marker on production)</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="project-actions">
-        <a class="btn btn-primary" href="https://rag-diary-app.vercel.app" target="_blank" rel="noopener">Open the app (demo account)</a>
-        <a class="btn btn-ghost" href="https://github.com/Zynin43839/rag-diary" target="_blank" rel="noopener">Code on GitHub</a>
-        <a class="btn btn-ghost" href="../assets/media/deck-en.html" target="_blank" rel="noopener">22-slide deck</a>
-        <a class="btn btn-ghost" href="../assets/docs/D-01-CASE-STUDY.pdf" target="_blank" rel="noopener">Case study (PDF)</a>
-        <a class="btn btn-ghost" href="../assets/media/RAG-Diary-Docs-EN.zip" download>25 documents (ZIP)</a>
-      </div>
-
-      <aside class="honest-note">
-        <p class="card-label">Honest limitations</p>
-        <ul class="plain-list" style="margin-top: 6px;">
-          <li><strong>The CSP is still Report-Only.</strong> Enforcing it with a nonce stopped the prerendered pages from hydrating, so the reason is recorded instead of forced.</li>
-          <li><strong>There is no APM.</strong> Failures are read from function logs and the uptime probe; there is no per-route latency dashboard.</li>
-          <li><strong>The AI provider's free tier</strong> makes some questions slow or unanswered; the interface says so and offers to keep the entry instead.</li>
-          <li><strong>Browser coverage is engine emulation.</strong> Nothing was measured on a physical phone or with a screen reader.</li>
-          <li><strong>The demo data is synthetic.</strong> It is not real user writing, and the account must never hold private text.</li>
-        </ul>
-      </aside>
-    </section>
-
-    <section class="section wrap" id="design">
-      <div class="section-head">
-        <p class="kicker">Part two · System design</p>
-        <h2>From requirements to architecture you can check</h2>
-        <p class="section-sub">The other half answers what the system is made of, how the data stays safe, and why each choice was made. All of it sits in documents D-10 to D-20.</p>
-      </div>
-
-      <div class="diagram-grid" aria-label="System design diagrams">
-        <button class="diagram" type="button" data-full="../assets/img/c4-l1.png">
-          <img src="../assets/img/c4-l1.png" alt="C4 system context" loading="lazy" />
-          <span>C4 Level 1</span>
-        </button>
-        <button class="diagram" type="button" data-full="../assets/img/c4-l2.png">
-          <img src="../assets/img/c4-l2.png" alt="C4 containers" loading="lazy" />
-          <span>C4 Level 2</span>
-        </button>
-        <button class="diagram" type="button" data-full="../assets/img/c4-l3.png">
-          <img src="../assets/img/c4-l3.png" alt="C4 components" loading="lazy" />
-          <span>C4 Level 3</span>
-        </button>
-        <button class="diagram" type="button" data-full="../assets/img/erd.png">
-          <img src="../assets/img/erd.png" alt="Entity relationship model" loading="lazy" />
-          <span>ERD</span>
-        </button>
-        <button class="diagram" type="button" data-full="../assets/img/dfd-l0.png">
-          <img src="../assets/img/dfd-l0.png" alt="Context level data flow" loading="lazy" />
-          <span>DFD Level 0</span>
-        </button>
-        <button class="diagram" type="button" data-full="../assets/img/pf01.png">
-          <img src="../assets/img/pf01.png" alt="Write and index an entry" loading="lazy" />
-          <span>PF-01</span>
-        </button>
-        <button class="diagram" type="button" data-full="../assets/img/seq01.png">
-          <img src="../assets/img/seq01.png" alt="Registration and session" loading="lazy" />
-          <span>SEQ-01</span>
-        </button>
-        <button class="diagram" type="button" data-full="../assets/img/seq04.png">
-          <img src="../assets/img/seq04.png" alt="Retrieve, then answer" loading="lazy" />
-          <span>SEQ-04</span>
-        </button>
-      </div>
-
-      <div class="method-grid" style="margin-top: 28px;">
-        <article class="method-card">
-          <span class="method-num">01</span>
-          <h3>Isolation lives in the database</h3>
-          <p>Four RLS policies bound to auth.uid(), so an application bug cannot return another user's row.</p>
-        </article>
-        <article class="method-card">
-          <span class="method-num">02</span>
-          <h3>Vector-first search</h3>
-          <p>1,536-dimension vectors on pgvector with an HNSW index and a keyword weight in one function.</p>
-        </article>
-        <article class="method-card">
-          <span class="method-num">03</span>
-          <h3>A visible privacy boundary</h3>
-          <p>Every path that sends text to the AI provider has a consent check in front of it.</p>
-        </article>
-        <article class="method-card">
-          <span class="method-num">04</span>
-          <h3>Every decision recorded</h3>
-          <p>Ten decision records naming the alternatives considered and why they lost.</p>
-        </article>
-      </div>
-
-      <div class="table-scroll" style="margin-top: 26px;">
-        <table class="stack-table">
-          <caption class="card-note" style="text-align:left; padding: 10px 0;">Table 2 - the layers and what each one is responsible for (the deployed system)</caption>
-          <thead>
-            <tr><th scope="col">Layer</th><th scope="col">Technology</th><th scope="col">Responsibility</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Web</th><td>Next.js 16, React 19, Tailwind 4</td><td>Writing, search, chat, and forwarding requests through one origin</td></tr>
-            <tr><th scope="row">API</th><td>Elysia on the Node runtime (Vercel)</td><td>Authorisation, rate limits, calls to the AI provider, and rendering</td></tr>
-            <tr><th scope="row">Database</th><td>Supabase PostgreSQL 15 + pgvector</td><td>Rows under RLS, the HNSW index, the search functions and the rate-limit counters</td></tr>
-            <tr><th scope="row">AI</th><td>Google Gemini</td><td>Vectors, answers, summaries and AI images, only after consent</td></tr>
-            <tr><th scope="row">Illustration</th><td>skia-canvas</td><td>Painted from the mood values on the server; no text leaves the app</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="section-sub" style="margin-top: 22px;">All 11 documents for this half are in the list below (D-10 to D-20) and in the same ZIP.</p>
+        <div class="metric">
+          <span class="metric-num">13/13</span>
+          <span class="metric-label">RLS checks</span>
+        </div>
+        </div>
+        <div class="project-actions">
+          <a class="btn btn-primary" href="/en/work/rag-diary">Read the project</a>
+          <a class="btn btn-ghost" href="https://rag-diary-app.vercel.app" target="_blank" rel="noopener">Open the app (demo account)</a>
+        </div>
+      </article>
     </section>
 
     <section class="section wrap" id="experience">
@@ -616,6 +367,14 @@
     <img id="lightbox-img" alt="" />
   </dialog>
 
+  <script>
+    // Links shared before the project had its own URL carried a fragment.
+    (() => {
+      const legacy = { '#rag-diary': '/en/work/rag-diary', '#work': '/en/work/rag-diary' };
+      const target = legacy[window.location.hash];
+      if (target) window.location.replace(target);
+    })();
+  </script>
   <script src="../script.js"></script>
 </body>
 </html>

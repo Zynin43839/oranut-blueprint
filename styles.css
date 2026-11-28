@@ -886,3 +886,31 @@ code {
 }
 
 
+
+/* Project card on the home page: one card per project, detail lives on its own URL */
+.project-card { padding: 28px 30px; }
+.project-card h3 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 32px);
+  margin: 6px 0 10px;
+}
+.project-card__lead {
+  margin: 0;
+  max-width: 62em;
+  color: var(--pencil);
+  font-size: 17px;
+  line-height: 1.8;
+}
+.project-card__metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 22px 0 0;
+}
+.project-card__metrics .metric { padding: 14px 16px 12px; }
+.project-card__metrics .metric-num { font-size: 30px; }
+@media (max-width: 720px) {
+  .project-card { padding: 22px 20px; }
+  .project-card__metrics { grid-template-columns: 1fr; }
+}
+
+.project-card h3 a { color: inherit; text-decoration: none; }
+.project-card h3 a:hover { text-decoration: underline; }

@@ -30,7 +30,11 @@
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          // A jump (an anchor in the nav, or the back button) can land past an element
+          // before the observer ever sees it intersect, which would leave it invisible
+          // for the rest of the visit. Anything already above the viewport counts as seen.
+          const passed = entry.boundingClientRect.bottom < 0;
+          if (entry.isIntersecting || passed) {
             entry.target.classList.add('is-visible');
             io.unobserve(entry.target);
           }
