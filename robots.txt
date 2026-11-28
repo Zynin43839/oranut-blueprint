@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oranut-blueprint.vercel.app/sitemap.xml
