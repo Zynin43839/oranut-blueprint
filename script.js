@@ -20,6 +20,20 @@
     });
   }
 
+  // in-page navigation without touching the address bar.
+  // The site is one page, so a menu click should scroll, not append #section to the URL.
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    const id = link.getAttribute('href').slice(1);
+    if (!id) return;
+    if (link.classList.contains('skip-link')) return; // the skip link must move focus, not just scroll
+    link.addEventListener('click', (event) => {
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView();
+    });
+  });
+
   // reveal on scroll
   const revealTargets = document.querySelectorAll(
     '.section-head, .role-card, .method-card, .shot-card, .diagram, .doc-group, .honest-note, .contact-card, .metric'

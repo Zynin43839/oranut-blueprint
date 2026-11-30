@@ -609,16 +609,6 @@
     </div>
   </div>
 
-  <script>
-    // Older shared links used #work for the project story; it now lives on this page.
-    (() => {
-      if (window.location.hash === '#work') {
-        history.replaceState(null, '', '#rag-diary');
-        const target = document.getElementById('rag-diary');
-        if (target) target.scrollIntoView();
-      }
-    })();
-  </script>
   <script src="script.js"></script>
 </body>
 </html>
