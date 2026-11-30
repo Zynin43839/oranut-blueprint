@@ -4,23 +4,68 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/work/rag-diary",
+      "destination": "/#rag-diary",
+      "permanent": true
+    },
+    {
+      "source": "/work/rag-diary.html",
+      "destination": "/#rag-diary",
+      "permanent": true
+    },
+    {
+      "source": "/en/work/rag-diary",
+      "destination": "/en/#rag-diary",
+      "permanent": true
+    },
+    {
+      "source": "/en/work/rag-diary.html",
+      "destination": "/en/#rag-diary",
+      "permanent": true
+    },
+    {
       "source": "/project/rag-diary",
-      "destination": "/work/rag-diary",
+      "destination": "/#rag-diary",
       "permanent": true
     },
     {
       "source": "/project/rag-diary.html",
-      "destination": "/work/rag-diary",
+      "destination": "/#rag-diary",
       "permanent": true
     },
     {
       "source": "/en/project/rag-diary",
-      "destination": "/en/work/rag-diary",
+      "destination": "/en/#rag-diary",
       "permanent": true
     },
     {
       "source": "/en/project/rag-diary.html",
-      "destination": "/en/work/rag-diary",
+      "destination": "/en/#rag-diary",
+      "permanent": true
+    },
+    {
+      "source": "/rag-diary",
+      "destination": "/#rag-diary",
+      "permanent": true
+    },
+    {
+      "source": "/RAG-diary",
+      "destination": "/#rag-diary",
+      "permanent": true
+    },
+    {
+      "source": "/RAG-Diary",
+      "destination": "/#rag-diary",
+      "permanent": true
+    },
+    {
+      "source": "/work/RAG-diary",
+      "destination": "/#rag-diary",
+      "permanent": true
+    },
+    {
+      "source": "/work/RAG-Diary",
+      "destination": "/#rag-diary",
       "permanent": true
     }
   ],

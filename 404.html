@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ไม่พบหน้านี้ · Oranut Suphatamat</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">R</span>
+        <span class="brand-text">Oranut Suphatamat</span>
+      </a>
+      <a class="btn btn-ghost" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="kicker">404</p>
+        <h1>ไม่พบหน้านี้</h1>
+        <p class="hero-lead">
+          ลิงก์นี้อาจถูกเปลี่ยนชื่อ หรือพิมพ์ไม่ตรงตัวพิมพ์ — ตอนนี้ทุกอย่างอยู่บนหน้าเดียวแล้ว
+          เลือกทางกลับได้จากปุ่มด้านล่าง
+        </p>
+        <p class="section-sub" lang="en">This page does not exist. Everything lives on one page now; use one of the links below.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/">กลับหน้าหลัก</a>
+          <a class="btn btn-ghost" href="/#rag-diary">โปรเจกต์ RAG-Diary</a>
+          <a class="btn btn-ghost" href="/#docs">เอกสาร 25 ฉบับ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> Oranut Suphatamat</p>
+      <p><a href="/">หน้าหลัก</a> · <a href="/en/" hreflang="en">English</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

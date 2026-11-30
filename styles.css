@@ -92,6 +92,12 @@ code {
   min-height: 68px;
 }
 
+/* anchor targets must clear the 68px sticky header */
+section[id],
+main[id] {
+  scroll-margin-top: 88px;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -396,6 +402,7 @@ code {
   color: var(--pencil);
 }
 .diagram img {
+  width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: contain;
   background: var(--paper);
@@ -817,6 +824,7 @@ code {
   margin-top: 26px;
 }
 .shot-grid img {
+  width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: contain;
   background: var(--paper);
