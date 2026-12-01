@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Oranut Suphatamat (Dao) · พอร์ตโฟลิโอ BA/SA</title>
-  <meta name="description" content="พอร์ตโฟลิโอสายวิเคราะห์ธุรกิจและวิเคราะห์ระบบ พร้อมชุดเอกสาร 25 ฉบับและระบบ RAG-Diary ที่รันจริง ตัวเลขที่วัดจาก production และข้อจำกัดที่ระบุตรงไปตรงมา" />
+  <title>RAG-Diary: ไดอารี่ที่ค้นด้วยความหมาย | Oranut Suphatamat</title>
+  <meta name="description" content="ไดอารี่ที่ค้นด้วยเวกเตอร์ สนทนากับบันทึกของตัวเอง วาดภาพจากอารมณ์ พร้อมบัญชีเดโม ตารางที่วัดจาก production และข้อจำกัดที่ระบุตรงไปตรงมา" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -24,11 +24,9 @@
         <span class="brand-text">Oranut Suphatamat</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
-        <a href="#about">เกี่ยวกับ</a>
         <a href="#rag-diary">โปรเจกต์</a>
         <a href="#design">ออกแบบระบบ</a>
         <a href="#docs">เอกสาร</a>
-        <a href="#experience">ประสบการณ์</a>
         <a href="#contact">ติดต่อ</a>
       </nav>
       <a class="btn btn-ghost nav-cta" href="assets/media/RAG-Diary-Docs.zip" download>ดาวน์โหลดเอกสาร</a>
@@ -40,6 +38,9 @@
   </header>
 
   <main id="main">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="https://dao-space.vercel.app/">← พอร์ตโฟลิโอหลัก</a> · โปรเจกต์ · RAG-Diary</p>
+    </div>
     <section class="hero wrap" id="top">
       <div class="hero-copy">
         <h1>Oranut Suphatamat (Dao)</h1>
@@ -63,66 +64,6 @@
         </ul>
         <p class="card-note">ทุกข้ออ้างอิงไฟล์ PDF ที่เปิดตรวจได้ในคลังเอกสาร</p>
       </aside>
-    </section>
-
-    <section class="section wrap" id="about">
-      <div class="section-head">
-        <p class="kicker">เกี่ยวกับ</p>
-        <h2>นักวิเคราะห์ที่ลงมือพัฒนาระบบจริง</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-copy">
-          <p>
-            สำเร็จการศึกษาระดับปริญญาโทสาขาเทคโนโลยีชีวภาพ มหาวิทยาลัยขอนแก่น และเข้าสู่สายการพัฒนา
-            ซอฟต์แวร์ผ่านหลักสูตร Junior Software Developer ของ Generation Thailand
-          </p>
-          <p>
-            ปฏิบัติงานในบทบาทนักวิเคราะห์ธุรกิจและนักวิเคราะห์ระบบควบคู่กับการพัฒนา ครอบคลุมการรวบรวม
-            ความต้องการ การสร้างแบบจำลองสถาปัตยกรรมและข้อมูล การวางแผนทดสอบ และการจัดทำเอกสาร
-            ที่สามารถตรวจสอบย้อนกลับได้ในทุกข้อกำหนด
-          </p>
-          <p>
-            ความสนใจปัจจุบันอยู่ที่การวิเคราะห์และออกแบบระบบที่ประยุกต์ใช้ AI โดยกำหนดความเป็นส่วนตัว
-            ของผู้ใช้เป็นเงื่อนไขตั้งต้นของการออกแบบ
-          </p>
-        </div>
-        <aside class="about-card">
-          <p class="card-label">ทักษะหลัก</p>
-          <ul class="plain-list">
-            <li>Requirements analysis, use cases, business rules</li>
-            <li>C4, DFD, ERD, sequence diagrams</li>
-            <li>Traceability matrix, measurable NFRs, risk register</li>
-            <li>Next.js, Elysia, Supabase, Google Gemini</li>
-          </ul>
-        </aside>
-      </div>
-
-      <div class="section-head" style="margin-top: 46px;">
-        <p class="kicker">วิธีทำงาน</p>
-        <h2>สี่หลักที่ยึดทุกฉบับ</h2>
-      </div>
-      <div class="method-grid">
-        <article class="method-card">
-          <span class="method-num">01</span>
-          <h3>ตกลงก่อนเขียน</h3>
-          <p>ทุกฉบับเริ่มจากการกำหนดขอบเขตและเกณฑ์ความสำเร็จร่วมกันก่อนลงมือจัดทำ</p>
-        </article>
-        <article class="method-card">
-          <span class="method-num">02</span>
-          <h3>ตามรอยได้ทุกเส้น</h3>
-          <p>ปัญหา ความต้องการ กรณีใช้งาน หน้าจอ API และกรณีทดสอบ ได้รับการเชื่อมโยงไว้ในตารางเดียว</p>
-        </article>
-        <article class="method-card">
-          <span class="method-num">03</span>
-          <h3>คุณภาพต้องวัดได้</h3>
-          <p>ข้อกำหนดคุณภาพเขียนเป็นตัวเลข เช่น p95 ไม่เกิน 3.5 วินาที ที่ข้อมูล 5,000 รายการ</p>
-        </article>
-        <article class="method-card">
-          <span class="method-num">04</span>
-          <h3>เขียนข้อจำกัดตรง ๆ</h3>
-          <p>จุดอ่อนและสิ่งที่ยังไม่ได้ดำเนินการได้รับการบันทึกพร้อมแผนแก้ไขในรุ่นถัดไป มิได้ละเว้นหรือกล่าวเกินจริง</p>
-        </article>
-      </div>
     </section>
 
     <section class="section wrap" id="rag-diary">
@@ -503,66 +444,6 @@
             </ul>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section wrap" id="experience">
-      <div class="section-head">
-        <p class="kicker">ประสบการณ์และประวัติ</p>
-        <h2>การทำงานและการศึกษา</h2>
-      </div>
-      <div class="timeline">
-        <article class="timeline-item">
-          <div class="timeline-head">
-            <h3>Project Coordinator (Freelance)</h3>
-            <span>มิ.ย. 2567 – เม.ย. 2568</span>
-          </div>
-          <p class="timeline-org">กรุงเทพมหานคร</p>
-          <ul class="plain-list">
-            <li>ประสานงานทีมข้ามสายงานในการจัดทำเอกสารการเรียนรู้และเอกสารทางเทคนิค</li>
-            <li>ออกแบบและตรวจทานใบงานฝึกอบรมและรายงานภายใน</li>
-            <li>ดูแลระบบควบคุมเวอร์ชันและกระบวนการจัดทำเอกสารให้เป็นแหล่งอ้างอิงเดียว</li>
-          </ul>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-head">
-            <h3>Research Assistant &amp; Writer</h3>
-            <span>มิ.ย. 2566 – มิ.ย. 2568</span>
-          </div>
-          <p class="timeline-org">Fastwork (ทางไกล)</p>
-          <ul class="plain-list">
-            <li>ค้นคว้าและเขียนบทความวิชาการด้านวิทยาศาสตร์และสังคมศาสตร์</li>
-            <li>ตรวจแก้และจัดรูปแบบเอกสารเพื่อการเผยแพร่ตามมาตรฐานการอ้างอิง</li>
-          </ul>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-head">
-            <h3>M.Sc. เทคโนโลยีชีวภาพ</h3>
-            <span>GPA 3.11 · ก.ค. 2565</span>
-          </div>
-          <p class="timeline-org">มหาวิทยาลัยขอนแก่น</p>
-          <p class="timeline-note">
-            วิทยานิพนธ์: Biochemical methane potential of sugarcane leaves and specific methanogenic
-            activity of mixed cultures
-          </p>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-head">
-            <h3>B.Sc. เทคโนโลยีชีวภาพ</h3>
-            <span>GPA 2.94 · มิ.ย. 2563</span>
-          </div>
-          <p class="timeline-org">มหาวิทยาลัยขอนแก่น</p>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-head">
-            <h3>Junior Software Developer Bootcamp</h3>
-            <span>ก.ย. 2568</span>
-          </div>
-          <p class="timeline-org">Generation Thailand</p>
-          <p class="timeline-note">
-            หลักสูตร full-stack: Node.js, React, MongoDB; การทำงานแบบ agile, การออกแบบ API และ Git
-          </p>
-        </article>
       </div>
     </section>
 
