@@ -711,6 +711,23 @@ main[id] {
 /* document library: two labelled halves */
 .doc-half { margin-top: 38px; }
 .doc-half:first-of-type { margin-top: 8px; }
+.doc-half > summary {
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 18px;
+}
+.doc-half > summary::-webkit-details-marker { display: none; }
+.doc-half > summary::after {
+  content: "\25BE";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--pencil);
+}
+.doc-half[open] > summary::after { content: "\25B4"; }
 .doc-half-head {
   display: flex; align-items: flex-end; justify-content: space-between;
   gap: 16px; border-bottom: 2px solid var(--rule);

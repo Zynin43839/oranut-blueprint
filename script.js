@@ -20,6 +20,16 @@
     });
   }
 
+  // The document library runs 2,800px on a phone. Start it collapsed there and open on
+  // wider screens; without JS the `open` attribute keeps every row visible.
+  const docHalves = document.querySelectorAll('details.doc-half');
+  if (docHalves.length) {
+    const narrow = window.matchMedia('(max-width: 720px)');
+    const syncHalves = () => docHalves.forEach((half) => { half.open = !narrow.matches; });
+    syncHalves();
+    narrow.addEventListener('change', syncHalves);
+  }
+
   // in-page navigation without touching the address bar.
   // The site is one page, so a menu click should scroll, not append #section to the URL.
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
