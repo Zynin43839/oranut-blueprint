@@ -493,10 +493,17 @@ main[id] {
 .doc-code { font-weight: 600; color: var(--inkblue); font-size: 13px; }
 .doc-name { color: var(--ink); }
 .doc-link {
+  position: relative;
   font-size: 12px;
   letter-spacing: 0.04em;
   text-decoration: none;
   border-bottom: 1px solid currentColor;
+}
+/* 22px tall is under the 24px pointer target minimum; grow the hit area without moving the row */
+.doc-link::after {
+  content: "";
+  position: absolute;
+  inset: -6px -8px;
 }
 
 /* contact ------------------------------------------------------ */
@@ -731,7 +738,16 @@ main[id] {
   font-size: 14px;
   color: var(--pencil);
 }
-.breadcrumb a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+.breadcrumb a {
+  position: relative;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.breadcrumb a::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
 
 .project-hero {
   display: grid;
