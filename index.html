@@ -1,494 +1,319 @@
-<!doctype html>
-<html lang="th">
+<!DOCTYPE html>
+<html lang="th" data-asset-root=".">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RAG-Diary: ไดอารี่ที่ค้นด้วยความหมาย | Oranut Suphatamat</title>
-  <meta name="description" content="ไดอารี่ที่ค้นด้วยเวกเตอร์ สนทนากับบันทึกของตัวเอง วาดภาพจากอารมณ์ พร้อมบัญชีเดโม ตารางที่วัดจาก production และข้อจำกัดที่ระบุตรงไปตรงมา" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG-Diary — นิทรรศการโปรเจกต์</title>
+  <meta name="description" content="นิทรรศการหกห้องของ RAG-Diary: ไดอารี่ที่ค้นด้วยความหมาย ถามตอบกับบันทึกตัวเอง และวาดภาพจากอารมณ์โดยไม่ส่งข้อความออกไป" />
+  <link rel="canonical" href="https://oranut-blueprint.vercel.app/" />
+  <meta property="og:title" content="RAG-Diary — นิทรรศการโปรเจกต์" />
+  <meta property="og:description" content="เดินชมระบบจริงหกห้อง ตั้งแต่ข้อกำหนด 25 ฉบับ ถึงภาพที่วาดบนเซิร์ฟเวอร์โดยไม่มีการส่งข้อมูลออก" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://oranut-blueprint.vercel.app/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="canonical" href="https://oranut-blueprint.vercel.app/" />
-  <link rel="alternate" hreflang="th" href="https://oranut-blueprint.vercel.app/" />
-  <link rel="alternate" hreflang="en" href="https://oranut-blueprint.vercel.app/en/" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Thai:wght@400;500;600&family=Mali:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="exhibition.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <a class="skip" href="#room-01">ข้ามไปยังเนื้อหา</a>
 
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark">R</span>
-        <span class="brand-text">Oranut Suphatamat</span>
-      </a>
-      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
-        <a href="#rag-diary">โปรเจกต์</a>
-        <a href="#design">ออกแบบระบบ</a>
-        <a href="#docs">เอกสาร</a>
-        <a href="#contact">ติดต่อ</a>
+    <div class="bar">
+      <a class="brand" href="#top"><b>RAG-Diary</b><span>นิทรรศการ</span></a>
+      <nav class="floorplan" aria-label="แผนผังนิทรรศการ">
+        <a href="#room-01"><em>01</em> ทางเข้า</a>
+        <a href="#room-02"><em>02</em> ปัญหา</a>
+        <a href="#room-03"><em>03</em> โต๊ะทำงาน</a>
+        <a href="#room-04"><em>04</em> ห้องภาพ</a>
+        <a href="#room-05"><em>05</em> หลักฐาน</a>
+        <a href="#room-06"><em>06</em> ทางออก</a>
       </nav>
-      <a class="btn btn-ghost nav-cta" href="assets/media/RAG-Diary-Docs.zip" download>ดาวน์โหลดเอกสาร</a>
-      <a class="btn btn-ghost" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="เปิดเมนู">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header-actions">
+        <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+        <a class="btn" href="https://rag-diary-app.vercel.app/" target="_blank" rel="noopener">เปิดแอป</a>
+      </div>
     </div>
   </header>
 
-  <main id="main">
-    <div class="wrap">
-      <p class="breadcrumb"><a href="https://dao-space.vercel.app/">← พอร์ตโฟลิโอหลัก</a> · โปรเจกต์ · RAG-Diary</p>
-    </div>
-    <section class="hero wrap" id="top">
-      <div class="hero-copy">
-        <h1>Oranut Suphatamat (Dao)</h1>
-        <p class="hero-lead">
-          นักวิเคราะห์ธุรกิจและนักวิเคราะห์ระบบที่ลงมือพัฒนาระบบจริง ตั้งแต่การรวบรวมความต้องการ
-          การนิยามเกณฑ์ยอมรับ ไปจนถึงการออกแบบสถาปัตยกรรม ข้อมูล และเส้นทางความเป็นส่วนตัว
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#rag-diary">ดูโปรเจกต์ RAG-Diary</a>
-          <a class="btn btn-ghost" href="#docs">อ่านชุดเอกสาร</a>
-        </div>
-      </div>
-
-      <aside class="hero-card" aria-label="จุดเด่นที่ตรวจสอบได้">
-        <p class="card-label">จุดเด่นที่ตรวจสอบได้</p>
-        <ul class="check-list">
-          <li>เอกสารครบชุด D-00 ถึง D-24 ตรวจตามรอยได้ทุกข้อ</li>
-          <li>ตามรอยความต้องการถึงกรณีทดสอบ 100%</li>
-          <li>วิธีตรวจอ้างอิงแนวทาง ISO/IEC/IEEE 29148:2018 และ ISO/IEC 25010:2023</li>
-          <li>ระบบรันจริงด้วย Next.js, Elysia, Supabase และ Google Gemini</li>
+  <main id="top">
+    <!-- 01 · entrance -->
+    <section class="room hero" id="room-01">
+      <div class="wrap">
+        <p class="kicker">นิทรรศการ · ระบบที่รันจริง</p>
+        <h1>ไดอารี่ที่ค้นด้วย<br />ความหมาย</h1>
+        <p class="lead">เราจำความหมายได้ แต่จำคำที่เคยเขียนไม่ได้ ห้องทั้งหกนี้พาเดินผ่านระบบที่แก้ปัญหานั้น ตั้งแต่ข้อกำหนด 25 ฉบับ ไปจนถึงภาพที่วาดบนเซิร์ฟเวอร์โดยไม่ส่งข้อความออกไปไหน</p>
+        <ul class="chips">
+          <li><b>25</b> เอกสาร</li>
+          <li><b>18</b> FR + 8 NFR</li>
+          <li><b>22</b> ปลายทาง API</li>
+          <li><b>27</b> กรณีทดสอบ</li>
+          <li><b>14</b> บันทึกการตัดสินใจ</li>
         </ul>
-        <p class="card-note">ทุกข้ออ้างอิงไฟล์ PDF ที่เปิดตรวจได้ในคลังเอกสาร · ไม่ได้ผ่านการรับรองจาก ISO</p>
-      </aside>
-    </section>
 
-    <section class="section wrap" id="rag-diary">
-      <div class="section-head">
-        <p class="kicker">โครงงานเด่น · 2026</p>
-        <h2>RAG-Diary: ไดอารี่ส่วนตัวที่ค้นหาและสนทนาด้วย AI</h2>
-        <p class="section-sub">
-          ไดอารี่ส่วนตัวที่ค้นด้วยความหมาย สนทนากับบันทึกของตัวเอง และวาดภาพจากอารมณ์ ข้อมูลแยกด้วย
-          Row Level Security — โครงการส่วนบุคคลที่ลงมือสร้างเองแบบครบวงจร ทั้งบทบาทนักวิเคราะห์ธุรกิจ
-          นักวิเคราะห์ระบบ และผู้พัฒนาระบบ เพื่อพิสูจน์ว่าวิธีคิดแบบ BA/SA ใช้ได้จริงกับระบบที่รันได้
-        </p>
-      </div>
-
-      <div class="project-grid">
-        <div class="project-media">
-          <video class="clip" controls preload="metadata" poster="/assets/img/app/poster.jpg">
-            <source src="/assets/media/rag-diary-demo.mp4" type="video/mp4" />
-            <track kind="captions" src="/assets/media/rag-diary-demo.en.vtt" srclang="en" label="English" default />
-            เบราว์เซอร์ของคุณไม่รองรับวิดีโอ
+        <figure class="film">
+          <video controls preload="metadata" playsinline poster="assets/img/app/poster.jpg">
+            <source src="assets/media/rag-diary-demo.mp4" type="video/mp4" />
+            <track kind="captions" src="assets/media/rag-diary-demo.en.vtt" srclang="en" label="English" default />
+            เบราว์เซอร์นี้เล่นวิดีโอไม่ได้ — เปิดแอปเพื่อดูระบบจริง
           </video>
-          <p class="media-caption">แนะนำระบบ 2:50 นาที · ไม่มีเสียงบรรยาย มีเพลงประกอบเบา ๆ และซับอังกฤษ</p>
-          <ul class="chapter-list">
-            <li><span>0:00</span>ที่มา</li>
-            <li><span>0:10</span>ปัญหา</li>
-            <li><span>0:36</span>เขียนและเก็บ</li>
-            <li><span>1:20</span>สถาปัตยกรรม</li>
-            <li><span>1:46</span>ความปลอดภัย</li>
-            <li><span>2:12</span>ข้อจำกัด</li>
-          </ul>
-        </div>
-
-        <div class="project-facts">
-          <div class="fact">
-            <p class="card-label">ปัญหา</p>
-            <ul class="plain-list">
-              <li>บันทึกกระจายหลายแอป ค้นด้วยคำตรงตัวไม่เจอ</li>
-              <li>ไม่มีมุมมองย้อนอารมณ์เป็นช่วงเวลา</li>
-              <li>ข้อมูลส่วนตัวไม่ถูกควบคุมโดยเจ้าของ</li>
-            </ul>
-          </div>
-          <div class="fact">
-            <p class="card-label">สิ่งที่ทำ</p>
-            <ul class="plain-list">
-              <li>เก็บความต้องการและนิยามเกณฑ์ยอมรับให้ทดสอบได้</li>
-              <li>ออกแบบสถาปัตยกรรม ข้อมูล และเส้นทางความเป็นส่วนตัว</li>
-              <li>วางแผนทดสอบ ตรวจรับ และบันทึกการเปลี่ยนแปลง</li>
-            </ul>
-          </div>
-          <div class="fact">
-            <p class="card-label">ผลลัพธ์ที่วัดได้</p>
-            <ul class="plain-list">
-              <li>ข้อตรวจคุณภาพ 259 ข้อผ่านก่อน deploy ทุกครั้ง</li>
-              <li>เทสต์เบราว์เซอร์ 138 รายการบน CI ทุกครั้งที่ push (รันกับ build ของ commit)</li>
-              <li>ระบบทำงานครบทุกความต้องการเชิงหน้าที่ และเอกสารตรวจตามรอยได้ 100%</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="roles">
-        <article class="role-card">
-          <h3>ค้นพบความต้องการ</h3>
-          <p>การสัมภาษณ์จำลองกับผู้มีส่วนได้เสีย 9 กลุ่ม สรุปได้ 6 Pain Points และ 7 ช่องว่างที่เชื่อมโยงกับความต้องการ</p>
-          <p class="role-doc">D-02 · D-03 · D-04</p>
-        </article>
-        <article class="role-card">
-          <h3>เขียนความต้องการ</h3>
-          <p>ข้อกำหนดความต้องการ 18 ข้อพร้อมเกณฑ์ Given/When/Then, user stories 12 เรื่อง, use case 6 กรณี และกฎธุรกิจ 10 ข้อ</p>
-          <p class="role-doc">D-05 · D-06 · D-07 · D-08</p>
-        </article>
-        <article class="role-card">
-          <h3>สร้างแบบจำลอง</h3>
-          <p>Swimlane, C4 สามระดับ, ERD พร้อม RLS, DFD สองระดับ และลำดับข้อความ 6 เส้น</p>
-          <p class="role-doc">D-10 · D-11 · D-12 · D-13 · D-14</p>
-        </article>
-        <article class="role-card">
-          <h3>ออกแบบระบบ</h3>
-          <p>สัญญา API 22 ปลายทาง, wireframe 6 หน้าจอ และบันทึกการตัดสินใจทุกรายการ</p>
-          <p class="role-doc">D-15 · D-16 · D-17</p>
-        </article>
-        <article class="role-card">
-          <h3>รับประกันคุณภาพ</h3>
-          <p>ข้อกำหนดคุณภาพ 8 ข้อแบบวัดได้, ทะเบียนความเสี่ยง 15 รายการ และแผนทดสอบ 27 กรณี</p>
-          <p class="role-doc">D-18 · D-19 · D-20 · D-21</p>
-        </article>
-        <article class="role-card">
-          <h3>ส่งมอบ</h3>
-          <p>แผนสามรุ่น, บันทึกคำขอเปลี่ยนแปลง 16 รายการ และอภิธานศัพท์กลาง</p>
-          <p class="role-doc">D-22 · D-23 · D-24</p>
-        </article>
-      </div>
-
-      <div class="section-head" style="margin-top: 46px;">
-        <p class="kicker">ลองใช้จริง</p>
-        <h2>บัญชีเดโม เปิดได้ทันที ไม่ต้องสมัคร</h2>
-        <p class="section-sub">
-          บัญชีตัวอย่างที่มีบันทึกปลอมอยู่แล้ว 6 รายการ ภาพหน้าจอทั้งหมดด้านล่างถ่ายจากระบบจริงในบัญชีนี้
-        </p>
-      </div>
-
-      <div class="demo-box" style="max-width: 720px;">
-        <dl class="demo-rows" style="margin-top: 0;">
-          <div class="demo-row">
-            <dt>อีเมล</dt>
-            <dd>demo@rag-diary.app</dd>
-            <dd><button class="copy-btn" type="button" data-copy="demo@rag-diary.app" data-copied-label="คัดลอกแล้ว" data-failed-label="เลือกข้อความ">คัดลอก</button></dd>
-          </div>
-          <div class="demo-row">
-            <dt>รหัสผ่าน</dt>
-            <dd>StarSpace-demo-2026</dd>
-            <dd><button class="copy-btn" type="button" data-copy="StarSpace-demo-2026" data-copied-label="คัดลอกแล้ว" data-failed-label="เลือกข้อความ">คัดลอก</button></dd>
-          </div>
-        </dl>
-        <p class="demo-note">
-          เป็นบัญชีที่เปิดให้ทุกคนใช้ร่วมกัน จึงเก็บเฉพาะข้อความสังเคราะห์ และรีเซ็ตกลับเป็นชุดเดิมได้
-          ห้ามใช้เก็บเรื่องส่วนตัว
-        </p>
-        <div class="project-actions" style="margin-top: 16px;">
-          <a class="btn btn-primary" href="https://rag-diary-app.vercel.app" target="_blank" rel="noopener">เปิดแอป</a>
-          <a class="btn btn-ghost" href="https://github.com/Zynin43839/rag-diary" target="_blank" rel="noopener">โค้ดบน GitHub</a>
-        </div>
-      </div>
-
-      <ol class="steps" style="margin-top: 26px;">
-        <li><strong>เขียนและติดป้าย</strong>พิมพ์เรื่องของวันนั้น เลือกแท็ก และเลือกอารมณ์หนึ่งอย่าง (เพิ่มอารมณ์ที่สองได้)</li>
-        <li><strong>บันทึก</strong>ระบบเก็บข้อความ และสร้างเวกเตอร์ความหมายเมื่อผู้ใช้ยินยอมให้ใช้ AI</li>
-        <li><strong>ค้นหรือถาม</strong>พิมพ์สิ่งที่จำได้ หรือถามเป็นประโยค ระบบตอบจากบันทึกของผู้ใช้เท่านั้น</li>
-        <li><strong>ดูภาพที่วาดจากอารมณ์</strong>ภาพถูกวาดบนเซิร์ฟเวอร์จากค่าอารมณ์ ไม่ได้ส่งข้อความไปให้ AI วาด</li>
-      </ol>
-
-      <div class="shot-grid">
-        <figure class="shot-card">
-          <img src="/assets/img/app/composer.png" alt="หน้าเขียนบันทึก พร้อมช่องข้อความ แท็ก และปุ่มเลือกอารมณ์" loading="lazy" />
-          <figcaption>หน้าเขียนบันทึก: ข้อความ แท็ก อารมณ์ และความเข้มของอารมณ์</figcaption>
+          <figcaption>
+            <span>แนะนำระบบ 70 วินาที · ไม่มีเสียงบรรยาย มีเพลงประกอบและคำบรรยายอังกฤษ</span>
+            <a href="https://rag-diary-app.vercel.app/" target="_blank" rel="noopener">เปิดแอป →</a>
+          </figcaption>
         </figure>
-        <figure class="shot-card">
-          <img src="/assets/img/app/entries.png" alt="รายการบันทึกพร้อมป้ายอารมณ์และความเข้ม" loading="lazy" />
-          <figcaption>รายการบันทึกพร้อมป้ายอารมณ์ เช่น เศร้า・เบา, กลัว・ปานกลาง และคาดหวัง・ปานกลาง</figcaption>
-        </figure>
-        <figure class="shot-card">
-          <img src="/assets/img/app/search.png" alt="ผลการค้นหาด้วยความหมาย พบ 4 บันทึก อันดับหนึ่งใกล้เคียง 74.6 เปอร์เซ็นต์" loading="lazy" />
-          <figcaption>ค้นว่า “วันที่ต้องอยู่บ้านเพราะข้างนอกเปียก” เจอ 4 บันทึก อันดับหนึ่งคือวันฝนตก 74.6% ทั้งที่ไม่มีคำใดตรงกัน</figcaption>
-        </figure>
-        <figure class="shot-card">
-          <img src="/assets/img/app/illustration.jpg" alt="ภาพประกอบที่วาดจากอารมณ์ของบันทึก" loading="lazy" />
-          <figcaption>ภาพประกอบที่วาดจากอารมณ์ของบันทึก ด้วย skia-canvas บนเซิร์ฟเวอร์</figcaption>
-        </figure>
-        <figure class="shot-card">
-          <img src="/assets/img/app/chat.png" alt="หน้าสนทนากับบันทึก แสดงคำถามและคำตอบที่อ้างอิงจากบันทึก" loading="lazy" />
-          <figcaption>สนทนากับบันทึก: คำตอบอ้างอิงจากบันทึกของผู้ใช้ ไม่ใช่ความรู้ทั่วไปของโมเดล</figcaption>
-        </figure>
-      </div>
 
-      <div class="section-head" style="margin-top: 46px;">
-        <p class="kicker">ความปลอดภัย</p>
-        <h2>ข้ออ้างที่ตัดสินด้วย status code</h2>
-        <p class="section-sub">
-          ทดสอบกับ production ด้วยสองบัญชีจริงและไคลเอนต์นิรนาม ทุกข้อในตารางคือผลที่วัดได้
-        </p>
+        <a class="cue" href="#room-02">เริ่มเดินชม <span>↓</span></a>
       </div>
-
-      <div class="table-scroll">
-        <table class="stack-table proof-table">
-          <caption class="card-note" style="text-align:left; padding: 10px 0;">ตารางที่ 1 - ผลตรวจความปลอดภัยบน production (27 พ.ย. 2026)</caption>
-          <thead>
-            <tr><th scope="col">การทดสอบ</th><th scope="col">ผลที่วัดได้</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">บัญชี B อ่าน/แก้/ลบ/ขอภาพของบัญชี A</th><td>404 ทั้งสี่ทาง และข้อมูลของ A ไม่เปลี่ยน</td></tr>
-            <tr><th scope="row">route ส่วนตัว 12 เส้นทางเมื่อไม่มีเซสชัน</th><td>401 (ยกเว้น logout ที่ตอบ 200 ตามการออกแบบ)</td></tr>
-            <tr><th scope="row">คำขอจาก origin แปลกปลอม</th><td>403</td></tr>
-            <tr><th scope="row">RLS สองบัญชี รวม search และ rate limit</th><td>13/13</td></tr>
-            <tr><th scope="row">ข้อความในคำขอที่ไม่ผ่าน validation</th><td>ไม่ปรากฏใน log (ตรวจด้วย marker บน production)</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <aside class="honest-note">
-        <p class="card-label">ข้อจำกัดตามจริง</p>
-        <ul class="plain-list" style="margin-top: 6px;">
-          <li><strong>CSP ยังเป็น Report-Only</strong> การบังคับใช้ด้วย nonce ทำให้หน้า static ที่ prerender ไว้ไม่ hydrate จึงบันทึกเหตุผลไว้แทนการบังคับ</li>
-          <li><strong>ยังไม่มี APM</strong> ข้อผิดพลาดอ่านจาก log ของฟังก์ชันและตัวตรวจ uptime ไม่มีแดชบอร์ด latency รายเส้นทาง</li>
-          <li><strong>free tier ของผู้ให้บริการ AI</strong> ทำให้บางคำถามช้าหรือไม่ได้คำตอบ หน้าจอจะบอกให้ลองใหม่หรือเขียนเก็บไว้ก่อน</li>
-          <li><strong>ทดสอบบน engine จำลอง</strong> ยังไม่ได้วัดบนเครื่องจริง ทั้ง iPhone และ Android รวมถึงโปรแกรมอ่านหน้าจอ</li>
-          <li><strong>ข้อมูลเดโมเป็นข้อความสังเคราะห์</strong> ไม่ใช่ข้อมูลผู้ใช้จริง และบัญชีนี้ไม่ควรใช้เก็บเรื่องส่วนตัว</li>
-        </ul>
-      </aside>
     </section>
 
-    <section class="section wrap" id="design">
-      <div class="section-head">
-        <p class="kicker">ครึ่งที่สอง · ออกแบบระบบ</p>
-        <h2>จากความต้องการ สู่สถาปัตยกรรมที่ตรวจสอบได้</h2>
-        <p class="section-sub">อีกครึ่งของงานคือการตอบว่า ระบบประกอบด้วยอะไร ข้อมูลปลอดภัยอย่างไร และแต่ละทางเลือกถูกเลือกเพราะอะไร ทั้งหมดอยู่ในเอกสาร D-10 ถึง D-20</p>
-      </div>
-
-      <div class="diagram-grid" aria-label="แผนภาพออกแบบระบบ">
-        <button class="diagram" type="button" data-full="/assets/img/c4-l1.png">
-          <img src="/assets/img/c4-l1.png" alt="C4 ระดับ System Context" loading="lazy" />
-          <span>C4 Level 1</span>
-        </button>
-        <button class="diagram" type="button" data-full="/assets/img/c4-l2.png">
-          <img src="/assets/img/c4-l2.png" alt="C4 ระดับ Container" loading="lazy" />
-          <span>C4 Level 2</span>
-        </button>
-        <button class="diagram" type="button" data-full="/assets/img/c4-l3.png">
-          <img src="/assets/img/c4-l3.png" alt="C4 ระดับ Component" loading="lazy" />
-          <span>C4 Level 3</span>
-        </button>
-        <button class="diagram" type="button" data-full="/assets/img/erd.png">
-          <img src="/assets/img/erd.png" alt="แผนภาพความสัมพันธ์ข้อมูล" loading="lazy" />
-          <span>ERD</span>
-        </button>
-        <button class="diagram" type="button" data-full="/assets/img/dfd-l0.png">
-          <img src="/assets/img/dfd-l0.png" alt="การไหลของข้อมูลระดับ Context" loading="lazy" />
-          <span>DFD Level 0</span>
-        </button>
-        <button class="diagram" type="button" data-full="/assets/img/pf01.png">
-          <img src="/assets/img/pf01.png" alt="กระบวนการบันทึกและสร้างดัชนี" loading="lazy" />
-          <span>PF-01</span>
-        </button>
-        <button class="diagram" type="button" data-full="/assets/img/seq01.png">
-          <img src="/assets/img/seq01.png" alt="การสมัครและเซสชัน" loading="lazy" />
-          <span>SEQ-01</span>
-        </button>
-        <button class="diagram" type="button" data-full="/assets/img/seq04.png">
-          <img src="/assets/img/seq04.png" alt="การค้นหาและตอบด้วย RAG" loading="lazy" />
-          <span>SEQ-04</span>
-        </button>
-      </div>
-
-      <div class="method-grid" style="margin-top: 28px;">
-        <article class="method-card">
-          <span class="method-num">01</span>
-          <h3>แยกข้อมูลที่ฐานข้อมูล</h3>
-          <p>RLS สี่นโยบายผูกกับ auth.uid() ทำให้แม้โค้ดแอปพลาด ข้อมูลของผู้อื่นก็ไม่ถูกส่งคืน</p>
-        </article>
-        <article class="method-card">
-          <span class="method-num">02</span>
-          <h3>ค้นหาด้วยเวกเตอร์</h3>
-          <p>เวกเตอร์ 1,536 มิติ บน pgvector พร้อมดัชนี HNSW และน้ำหนักคำสำคัญในฟังก์ชันเดียว</p>
-        </article>
-        <article class="method-card">
-          <span class="method-num">03</span>
-          <h3>ขอบเขตความเป็นส่วนตัวชัด</h3>
-          <p>ทุกเส้นทางที่ส่งข้อความออกไปยังผู้ให้บริการ AI มีจุดตรวจความยินยอมก่อนเสมอ</p>
-        </article>
-        <article class="method-card">
-          <span class="method-num">04</span>
-          <h3>บันทึกเหตุผลทุกครั้ง</h3>
-          <p>14 บันทึกการตัดสินใจ (ใช้จริง 12 หลัง ADR-08 และ ADR-10 แทน ADR-04 และ ADR-06) ระบุทางเลือกที่พิจารณาและเหตุผลที่ไม่ได้เลือก</p>
-        </article>
-      </div>
-
-      <div class="table-scroll" style="margin-top: 26px;">
-        <table class="stack-table">
-          <caption class="card-note" style="text-align:left; padding: 10px 0;">ตารางที่ 2 - ชั้นของระบบและสิ่งที่รับผิดชอบ (ระบบที่ deploy จริง)</caption>
-          <thead>
-            <tr><th scope="col">ชั้น</th><th scope="col">เทคโนโลยี</th><th scope="col">หน้าที่</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">หน้าเว็บ</th><td>Next.js 16, React 19, Tailwind 4</td><td>หน้าเขียน ค้น สนทนา และส่งต่อคำขอผ่าน origin เดียว</td></tr>
-            <tr><th scope="row">API</th><td>Elysia บน Node runtime (Vercel)</td><td>ตรวจสิทธิ์ จำกัดอัตรา เรียกผู้ให้บริการ AI และเรนเดอร์ภาพ</td></tr>
-            <tr><th scope="row">ฐานข้อมูล</th><td>Supabase PostgreSQL 15 + pgvector</td><td>เก็บข้อมูลพร้อม RLS, ดัชนี HNSW, ฟังก์ชันค้น และตัวนับ rate limit</td></tr>
-            <tr><th scope="row">AI</th><td>Google Gemini</td><td>เวกเตอร์ คำตอบ สรุป และภาพ AI เฉพาะเมื่อได้รับความยินยอม</td></tr>
-            <tr><th scope="row">ภาพประกอบ</th><td>skia-canvas</td><td>วาดจากค่าอารมณ์บนเซิร์ฟเวอร์ ไม่ส่งข้อความออกไป</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="section-sub" style="margin-top: 22px;">เอกสารทั้ง 11 ฉบับของครึ่งนี้อยู่ใน<a href="#docs">คลังเอกสาร</a>ด้านล่าง (D-10 ถึง D-20) และดาวน์โหลดได้ในชุด ZIP เดียวกัน</p>
-    </section>
-
-    <section class="section wrap" id="docs">
-      <div class="section-head">
-        <p class="kicker">คลังเอกสาร</p>
-        <h2>25 ฉบับ แยกสองครึ่งตามหมวดงาน</h2>
-        <p class="section-sub">ทุกฉบับมีไฟล์ PDF ภาษาไทยและอังกฤษ เปิดอ่านได้ทันที และดาวน์โหลดทั้งชุดได้ในไฟล์ ZIP เดียว</p>
-        <div class="project-actions" style="margin-top: 18px;">
-          <a class="btn btn-ghost" href="assets/docs/D-01-CASE-STUDY.pdf" target="_blank" rel="noopener">เอกสารกรณีศึกษา (PDF)</a>
-          <a class="btn btn-ghost" href="assets/docs/D-05-SRS.pdf" target="_blank" rel="noopener">SRS (PDF)</a>
-          <a class="btn btn-ghost" href="assets/media/deck.html" target="_blank" rel="noopener">เด็คนำเสนอ 22 สไลด์</a>
-          <a class="btn btn-ghost" href="assets/media/RAG-Diary-Docs.zip" download>ดาวน์โหลดทั้งชุด (ZIP)</a>
-        </div>
-      </div>
-      <details class="doc-half" open>
-        <summary class="doc-half-head">
+    <!-- 02 · problem -->
+    <section class="room" id="room-02">
+      <div class="wrap">
+        <div class="room-head">
           <div>
-            <h3>ครึ่งที่ 1 · วิเคราะห์ธุรกิจ</h3>
-            <p>งานค้นพบความต้องการ เขียนข้อกำหนด ตรวจรับ และส่งมอบ</p>
+            <p class="kicker">ห้อง 02 · ปัญหา</p>
+            <h2>ค้นด้วยคำที่ตรงตัว ไม่พอ</h2>
+            <p class="lead">ลองพิมพ์สิ่งที่จำได้ แล้วเทียบสองวิธี: การจับคำตรงตัว กับการค้นด้วยความหมาย ผลลัพธ์ในห้องนี้คือผลที่บันทึกไว้จากเดโม ไม่ได้เรียกอะไรออกนอกหน้านี้</p>
           </div>
-          <span class="doc-count">14 ฉบับ</span>
-        </summary>
-        <div class="doc-groups">
-          <div class="doc-group">
-            <h3 class="doc-group-title">แพ็กเกจ <span>2</span></h3>
-            <p class="doc-group-desc">ภาพรวมชุดเอกสารและเรื่องเล่าโครงการ</p>
-            <ul class="doc-list">
-            <li class="doc-row"><span class="doc-code">D-00</span><span class="doc-name">README ชุดเอกสาร</span><a class="doc-link" href="assets/docs/D-00-README.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-01</span><span class="doc-name">Case Study</span><a class="doc-link" href="assets/docs/D-01-CASE-STUDY.pdf" target="_blank" rel="noopener">PDF</a></li>
-            </ul>
-          </div>
-          <div class="doc-group">
-            <h3 class="doc-group-title">ค้นพบความต้องการ <span>3</span></h3>
-            <p class="doc-group-desc">ผู้มีส่วนได้เสีย สภาพปัจจุบัน และช่องว่าง</p>
-            <ul class="doc-list">
-            <li class="doc-row"><span class="doc-code">D-02</span><span class="doc-name">Product Brief</span><a class="doc-link" href="assets/docs/D-02-PRODUCT-BRIEF.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-03</span><span class="doc-name">Stakeholder Matrix</span><a class="doc-link" href="assets/docs/D-03-STAKEHOLDER-MATRIX.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-04</span><span class="doc-name">AS-IS / TO-BE</span><a class="doc-link" href="assets/docs/D-04-AS-IS-TO-BE.pdf" target="_blank" rel="noopener">PDF</a></li>
-            </ul>
-          </div>
-          <div class="doc-group">
-            <h3 class="doc-group-title">ความต้องการ <span>5</span></h3>
-            <p class="doc-group-desc">SRS, user stories, use cases, กฎธุรกิจ และเมทริกซ์ตรวจสอบย้อนกลับ</p>
-            <ul class="doc-list">
-            <li class="doc-row"><span class="doc-code">D-05</span><span class="doc-name">SRS</span><a class="doc-link" href="assets/docs/D-05-SRS.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-06</span><span class="doc-name">User Stories</span><a class="doc-link" href="assets/docs/D-06-USER-STORIES.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-07</span><span class="doc-name">Use Cases</span><a class="doc-link" href="assets/docs/D-07-USE-CASES.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-08</span><span class="doc-name">Business Rules</span><a class="doc-link" href="assets/docs/D-08-BUSINESS-RULES.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-09</span><span class="doc-name">Traceability Matrix</span><a class="doc-link" href="assets/docs/D-09-TRACEABILITY-MATRIX.pdf" target="_blank" rel="noopener">PDF</a></li>
-            </ul>
-          </div>
-          <div class="doc-group">
-            <h3 class="doc-group-title">ตรวจรับ <span>1</span></h3>
-            <p class="doc-group-desc">แผน UAT พร้อมเกณฑ์ผ่านและผู้รับผิดชอบ</p>
-            <ul class="doc-list">
-            <li class="doc-row"><span class="doc-code">D-21</span><span class="doc-name">UAT</span><a class="doc-link" href="assets/docs/D-21-UAT.pdf" target="_blank" rel="noopener">PDF</a></li>
-            </ul>
-          </div>
-          <div class="doc-group">
-            <h3 class="doc-group-title">ส่งมอบ <span>3</span></h3>
-            <p class="doc-group-desc">แผนรุ่น บันทึกคำขอเปลี่ยนแปลง และอภิธานศัพท์</p>
-            <ul class="doc-list">
-            <li class="doc-row"><span class="doc-code">D-22</span><span class="doc-name">Roadmap</span><a class="doc-link" href="assets/docs/D-22-ROADMAP.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-23</span><span class="doc-name">Change Request Log</span><a class="doc-link" href="assets/docs/D-23-CHANGE-REQUEST-LOG.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-24</span><span class="doc-name">Glossary</span><a class="doc-link" href="assets/docs/D-24-GLOSSARY.pdf" target="_blank" rel="noopener">PDF</a></li>
-            </ul>
-          </div>
+          <span class="room-no">02 / 06</span>
         </div>
-      </details>
 
-      <details class="doc-half" open>
-        <summary class="doc-half-head">
-          <div>
-            <h3>ครึ่งที่ 2 · ออกแบบระบบ</h3>
-            <p>แบบจำลอง สถาปัตยกรรม ข้อมูล สัญญา API และเกณฑ์คุณภาพ</p>
+        <div class="exhibit">
+          <div class="panel">
+            <label for="q">พิมพ์สิ่งที่จำได้</label>
+            <div class="search-box">
+              <input id="q" type="text" value="วันที่ต้องอยู่บ้านเพราะข้างนอกเปียก" autocomplete="off" />
+            </div>
+            <div class="query-chips" role="group" aria-label="คำค้นตัวอย่าง">
+              <button type="button" data-q="ฝนตก">ฝนตก</button>
+              <button type="button" data-q="วันที่ต้องอยู่บ้านเพราะข้างนอกเปียก">วันที่ต้องอยู่บ้านเพราะข้างนอกเปียก</button>
+              <button type="button" data-q="ประชุมเลื่อน">ประชุมเลื่อน</button>
+            </div>
+            <p class="note" id="sem-note" hidden></p>
           </div>
-          <span class="doc-count">11 ฉบับ</span>
-        </summary>
-        <div class="doc-groups">
-          <div class="doc-group">
-            <h3 class="doc-group-title">แบบจำลอง <span>5</span></h3>
-            <p class="doc-group-desc">Swimlane, C4 สามระดับ, ERD, sequence และ DFD</p>
-            <ul class="doc-list">
-            <li class="doc-row"><span class="doc-code">D-10</span><span class="doc-name">Process Flows</span><a class="doc-link" href="assets/docs/D-10-PROCESS-FLOWS.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-11</span><span class="doc-name">C4 Architecture</span><a class="doc-link" href="assets/docs/D-11-C4-ARCHITECTURE.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-12</span><span class="doc-name">Data Model</span><a class="doc-link" href="assets/docs/D-12-DATA-MODEL.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-13</span><span class="doc-name">Sequence Diagrams</span><a class="doc-link" href="assets/docs/D-13-SEQUENCE-DIAGRAMS.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-14</span><span class="doc-name">DFD &amp; Privacy</span><a class="doc-link" href="assets/docs/D-14-DFD-PRIVACY.pdf" target="_blank" rel="noopener">PDF</a></li>
-            </ul>
-          </div>
-          <div class="doc-group">
-            <h3 class="doc-group-title">ออกแบบ <span>3</span></h3>
-            <p class="doc-group-desc">Wireframe, สัญญา API และบันทึกการตัดสินใจ</p>
-            <ul class="doc-list">
-            <li class="doc-row"><span class="doc-code">D-15</span><span class="doc-name">UI Wireframes</span><a class="doc-link" href="assets/docs/D-15-UI-WIREFRAMES.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-16</span><span class="doc-name">API Contract</span><a class="doc-link" href="assets/docs/D-16-API-CONTRACT.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-17</span><span class="doc-name">ADR</span><a class="doc-link" href="assets/docs/D-17-ADR.pdf" target="_blank" rel="noopener">PDF</a></li>
-            </ul>
-          </div>
-          <div class="doc-group">
-            <h3 class="doc-group-title">คุณภาพ <span>3</span></h3>
-            <p class="doc-group-desc">ข้อกำหนดคุณภาพ ความเสี่ยง และแผนทดสอบ</p>
-            <ul class="doc-list">
-            <li class="doc-row"><span class="doc-code">D-18</span><span class="doc-name">NFR Spec</span><a class="doc-link" href="assets/docs/D-18-NFR-SPEC.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-19</span><span class="doc-name">Risk Register</span><a class="doc-link" href="assets/docs/D-19-RISK-REGISTER.pdf" target="_blank" rel="noopener">PDF</a></li>
-            <li class="doc-row"><span class="doc-code">D-20</span><span class="doc-name">Test Plan</span><a class="doc-link" href="assets/docs/D-20-TEST-PLAN.pdf" target="_blank" rel="noopener">PDF</a></li>
-            </ul>
+
+          <div class="exhibit two">
+            <div class="panel">
+              <div class="result-head">
+                <h3>ค้นด้วยคำ</h3>
+                <span id="kw-count">0 รายการ</span>
+              </div>
+              <ul class="hits" id="kw-results" aria-live="polite"></ul>
+            </div>
+
+            <div class="panel">
+              <div class="result-head">
+                <h3>ค้นด้วยความหมาย</h3>
+                <span id="sem-count">0 รายการ</span>
+              </div>
+              <ul class="hits" id="sem-results" aria-live="polite"></ul>
+            </div>
           </div>
         </div>
-      </details>
+      </div>
     </section>
 
-    <section class="section wrap" id="contact">
-      <div class="contact-card">
-        <div>
-          <p class="kicker">ช่องทางการติดต่อ</p>
-          <h2>ติดต่อสอบถามและขอรับเอกสารประกอบการพิจารณา</h2>
-          <p class="section-sub">Oranut Suphatamat (Dao)</p>
+    <!-- 03 · desk -->
+    <section class="room" id="room-03">
+      <div class="wrap">
+        <div class="room-head">
+          <div>
+            <p class="kicker">ห้อง 03 · โต๊ะทำงาน</p>
+            <h2>เอกสาร 25 ฉบับคือเครื่องมือทำงาน</h2>
+            <p class="lead">เลือกหมวด แล้วเปิดฉบับที่สนใจ ด้านล่างคือตัวอย่างการตามรอย: ข้อกำหนดหนึ่งข้อโยงไปถึงหน้าจอ ปลายทาง API และกรณีทดสอบที่ตรวจมัน</p>
+          </div>
+          <span class="room-no">03 / 06</span>
         </div>
-        <ul class="contact-list">
-          <li><span>ชื่อ-สกุล</span>Oranut Suphatamat (Dao)</li>
-          <li><span>อีเมล</span><a href="mailto:oranut43939@gmail.com">oranut43939@gmail.com</a></li>
-          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/oranut-suphantamat-02225635b/" target="_blank" rel="noopener">oranut-suphantamat</a></li>
-          <li><span>GitHub</span><a href="https://github.com/Zynin43839" target="_blank" rel="noopener">Zynin43839</a></li>
+
+        <div class="filters" role="group" aria-label="กรองเอกสาร">
+          <button type="button" data-filter="all" aria-pressed="true">ทั้งหมด 25</button>
+          <button type="button" data-filter="discover" aria-pressed="false">ค้นพบ</button>
+          <button type="button" data-filter="require" aria-pressed="false">ข้อกำหนด</button>
+          <button type="button" data-filter="model" aria-pressed="false">แบบจำลอง</button>
+          <button type="button" data-filter="design" aria-pressed="false">ออกแบบ</button>
+          <button type="button" data-filter="quality" aria-pressed="false">คุณภาพ</button>
+          <button type="button" data-filter="deliver" aria-pressed="false">ส่งมอบ</button>
+        </div>
+
+        <div class="doc-grid" id="doc-grid"></div>
+        <div class="doc-detail" id="doc-detail" aria-live="polite"></div>
+
+        <div class="trace">
+          <h3>ตามรอยข้อกำหนดหนึ่งข้อ</h3>
+          <p class="note">เลือกข้อกำหนด แล้วดูว่ามันไปจบที่หน้าจอ ปลายทาง และกรณีทดสอบใด</p>
+          <div class="trace-row" id="trace-row" role="group" aria-label="เลือกข้อกำหนด">
+            <button type="button" data-fr="FR-01" aria-pressed="false">FR-01 ลงทะเบียน</button>
+            <button type="button" data-fr="FR-15" aria-pressed="false">FR-15 แยกข้อมูล</button>
+            <button type="button" data-fr="FR-18" aria-pressed="false">FR-18 บันทึกอารมณ์</button>
+            <button type="button" data-fr="FR-19" aria-pressed="true">FR-19 วาดภาพ</button>
+          </div>
+          <div class="trace-line" id="trace-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · painting -->
+    <section class="room" id="room-04">
+      <div class="wrap">
+        <div class="room-head">
+          <div>
+            <p class="kicker">ห้อง 04 · ห้องภาพ</p>
+            <h2>ภาพที่วาดจากอารมณ์ โดยไม่ส่งข้อความออกไป</h2>
+            <p class="lead">เลือกอารมณ์และความเข้ม ภาพจะเปลี่ยนตามค่าที่เก็บไว้ ภาพทุกแบบในห้องนี้เรนเดอร์จากปลายทางจริงของระบบ (POST /notes/:id/image) ด้วยบัญชีเดโม เมื่อ 7 ธันวาคม 2569 — ไม่มีการเรียกผู้ให้บริการ AI</p>
+          </div>
+          <span class="room-no">04 / 06</span>
+        </div>
+
+        <div class="studio">
+          <div>
+            <figure class="frame">
+              <img id="painting" src="assets/img/paint/trust-2.jpg" alt="ภาพที่วาดบนเซิร์ฟเวอร์จากอารมณ์ไว้ใจ ระดับ 2" width="960" height="540" />
+              <span class="badge"><i></i>คำขอถึง AI: 0</span>
+              <figcaption>
+                <span id="painting-caption">ไว้ใจ · ความเข้ม 2 · วาดบนเซิร์ฟเวอร์</span>
+                <span>JPEG 960×540</span>
+              </figcaption>
+            </figure>
+
+            <div class="panel" style="margin-top:18px">
+              <h3>เลือกอารมณ์</h3>
+              <div class="moods" role="group" aria-label="อารมณ์">
+                <button type="button" data-mood="joy" aria-pressed="false">ยินดี</button>
+                <button type="button" data-mood="trust" aria-pressed="true">ไว้ใจ</button>
+                <button type="button" data-mood="anticipation" aria-pressed="false">คาดหวัง</button>
+                <button type="button" data-mood="surprise" aria-pressed="false">ประหลาดใจ</button>
+                <button type="button" data-mood="fear" aria-pressed="false">กลัว</button>
+                <button type="button" data-mood="sadness" aria-pressed="false">เศร้า</button>
+                <button type="button" data-mood="disgust" aria-pressed="false">รังเกียจ</button>
+                <button type="button" data-mood="anger" aria-pressed="false">โกรธ</button>
+              </div>
+              <div class="levels" role="group" aria-label="ความเข้ม">
+                <span>ความเข้ม</span>
+                <button type="button" data-level="1" aria-pressed="false">1</button>
+                <button type="button" data-level="2" aria-pressed="true">2</button>
+                <button type="button" data-level="3" aria-pressed="false">3</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel">
+              <h3>แผงตรวจการส่งข้อมูล</h3>
+              <p class="note">นับจากคำขอที่สร้างภาพนี้</p>
+              <div class="ledger" style="margin-top:12px">
+                <div class="one"><span>คำขอไปยัง API ของเรา</span><b>1</b></div>
+                <div class="zero"><span>คำขอไปยังผู้ให้บริการ AI</span><b>0</b></div>
+                <div class="zero"><span>ข้อความหรือ prompt ที่ออกนอกระบบ</span><b>0</b></div>
+              </div>
+              <p class="note" style="margin-top:12px">เซิร์ฟเวอร์อ่านค่า mood, mood_intensity และ mood_mix จากฐานข้อมูล แล้ววาดด้วยไลบรารีกราฟิกในเครื่อง ไม่มีไฟล์ภาพถูกเก็บฝั่งเซิร์ฟเวอร์</p>
+            </div>
+
+            <div class="panel" style="margin-top:16px">
+              <h3>ความยินยอมใช้ AI</h3>
+              <div class="consent">
+                <p id="consent-note">เปิดความยินยอม: เส้นที่ต้องใช้ AI ทำงานได้ หลังบันทึกความยินยอมฝั่งเซิร์ฟเวอร์</p>
+                <button type="button" class="switch" id="consent" role="switch" aria-checked="true" aria-label="ความยินยอมใช้ AI"></button>
+              </div>
+              <p class="note" style="margin-top:10px">ปิดสวิตช์แล้ว ภาพจากอารมณ์ยังใช้ได้ เพราะเส้นนี้ไม่ส่งข้อความออก — ต่างจากค้นหา สนทนา และสรุป ที่จะตอบ 403 จนกว่าจะยินยอม</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · proof -->
+    <section class="room" id="room-05">
+      <div class="wrap">
+        <div class="room-head">
+          <div>
+            <p class="kicker">ห้อง 05 · หลักฐาน</p>
+            <h2>ข้ออ้างที่ตัดสินด้วยผลจริง</h2>
+            <p class="lead">ทุกตัวเลขในห้องนี้มาจากการรันจริง ไม่ใช่ประมาณการ: ชุดตรวจคุณภาพ เทสต์เบราว์เซอร์ ยูนิตเทสต์ และการทดสอบแยกข้อมูลด้วยสองบัญชี</p>
+          </div>
+          <span class="room-no">05 / 06</span>
+        </div>
+
+        <div class="counters">
+          <div class="counter"><b data-count="259">259</b><span>ข้อตรวจคุณภาพก่อน deploy</span></div>
+          <div class="counter"><b data-count="138">138</b><span>เทสต์เบราว์เซอร์บน 7 โปรไฟล์</span></div>
+          <div class="counter"><b data-count="97">97</b><span>unit test · server 78 + frontend 19</span></div>
+          <div class="counter"><b data-count="13" data-suffix="/13">13/13</b><span>ข้อตรวจ RLS ด้วยสองบัญชีจริง</span></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="security">
+            <caption class="kicker" style="padding:14px 16px 0;text-align:left">ตาราง 1 — ผลตรวจความปลอดภัยบน production (27 พ.ย. 2026)</caption>
+            <thead>
+              <tr><th scope="col">การทดสอบ</th><th scope="col">ผลที่วัดได้</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>บัญชี B อ่าน/แก้/ลบ/ขอภาพของบัญชี A</td><td>404 ทั้งสี่ทาง และข้อมูลของ A ไม่เปลี่ยน</td></tr>
+              <tr><td>route ส่วนตัว 12 เส้นทางเมื่อไม่มีเซสชัน</td><td>401 (ยกเว้น logout ที่ตอบ 200 ตามการออกแบบ)</td></tr>
+              <tr><td>คำขอจาก origin แปลกปลอม</td><td>403</td></tr>
+              <tr><td>RLS สองบัญชี รวม search และ rate limit</td><td>13/13</td></tr>
+              <tr><td>ข้อความในคำขอที่ไม่ผ่าน validation</td><td>ไม่ปรากฏใน log (ตรวจด้วย marker บน production)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="limits">
+          <li><b>CSP ยังเป็น Report-Only</b> — การบังคับใช้ด้วย nonce ทำให้หน้า static ที่ prerender ไว้ไม่ hydrate จึงบันทึกเหตุผลไว้แทนการบังคับ</li>
+          <li><b>ยังไม่มี APM</b> — ข้อผิดพลาดอ่านจาก log ของฟังก์ชันและตัวตรวจ uptime ไม่มีแดชบอร์ด latency รายเส้นทาง</li>
+          <li><b>ยังไม่วัดบนเครื่องจริง</b> — ทดสอบบน engine จำลอง ยังไม่ได้วัดบน iPhone, Android และโปรแกรมอ่านหน้าจอ</li>
+          <li><b>free tier ของผู้ให้บริการ AI</b> — บางคำถามช้าหรือไม่ได้คำตอบ หน้าจอจะบอกให้ลองใหม่หรือเขียนเก็บไว้ก่อน</li>
+          <li><b>ข้อมูลเดโมเป็นข้อความสังเคราะห์</b> — ไม่ใช่ข้อมูลผู้ใช้จริง และบัญชีนี้ไม่ควรใช้เก็บเรื่องส่วนตัว</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- 06 · exit -->
+    <section class="room" id="room-06">
+      <div class="wrap">
+        <div class="room-head">
+          <div>
+            <p class="kicker">ห้อง 06 · ทางออก</p>
+            <h2>ลองได้เลย</h2>
+            <p class="lead">บัญชีเดโมมีบันทึกสังเคราะห์ 6 รายการ พร้อมภาพที่วาดจากอารมณ์ ข้อมูลไม่ใช่ของผู้ใช้จริง และรีเซ็ตกลับเป็นชุดเดิมได้ทุกเมื่อ</p>
+          </div>
+          <span class="room-no">06 / 06</span>
+        </div>
+
+        <div class="exit" style="margin-top:34px">
+          <div class="panel">
+            <h3>อ่านต่อ</h3>
+            <p class="note">ชุดเอกสาร 25 ฉบับมี PDF ไทยและอังกฤษครบทุกฉบับ เปิดอ่านทีละไฟล์หรือดาวน์โหลดทั้งชุด</p>
+            <div class="actions" style="margin-top:16px">
+              <a class="btn" href="https://rag-diary-app.vercel.app/" target="_blank" rel="noopener">เปิดแอป</a>
+              <a class="btn ghost" href="https://github.com/Zynin43839/rag-diary" target="_blank" rel="noopener">โค้ดบน GitHub</a>
+              <a class="btn ghost" href="assets/media/RAG-Diary-Docs.zip">ดาวน์โหลดชุดเอกสาร (ZIP)</a>
+            </div>
+            <p class="note" style="margin-top:14px">หรือย้อนไปที่ <a href="#room-03">ห้อง 03</a> เพื่อเปิดเอกสารทีละฉบับ</p>
+          </div>
+
+          <div class="demo-card">
+            <dl>
+              <dt>อีเมล</dt>
+              <dd>demo@rag-diary.app</dd>
+              <dt>รหัสผ่าน</dt>
+              <dd>StarSpace-demo-2026</dd>
+            </dl>
+            <p class="note">เป็นบัญชีที่เปิดให้ทุกคนใช้ร่วมกัน จึงเก็บเฉพาะข้อความสังเคราะห์ และรีเซ็ตกลับเป็นชุดเดิมได้</p>
+            <a class="btn" href="https://rag-diary-app.vercel.app/" target="_blank" rel="noopener">เข้าแอปด้วยบัญชีเดโม</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>© <span id="year"></span> Oranut Suphatamat</p>
-      <p>สร้างด้วย HTML และ CSS ไม่มีขั้นตอน build · พร้อม deploy บน Vercel</p>
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 Oranut Suphatamat · RAG-Diary</span>
+      <span><a href="https://github.com/Zynin43839/rag-diary" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:oranut43939@gmail.com">oranut43939@gmail.com</a></span>
     </div>
   </footer>
 
-  <dialog class="lightbox" id="lightbox" aria-label="ดูภาพขยาย">
-    <button class="lightbox-close" type="button" aria-label="ปิด">ปิด</button>
-    <img id="lightbox-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
-  </dialog>
-
-  <div class="pdf-modal" id="pdf-modal" role="dialog" aria-modal="true" aria-label="อ่านเอกสาร">
-    <div class="pdf-modal__panel">
-      <div class="pdf-modal__bar">
-        <strong id="pdf-modal-title">เอกสาร</strong>
-        <div style="display:flex;align-items:center;gap:10px">
-          <a id="pdf-modal-external" target="_blank" rel="noopener">เปิดแท็บใหม่</a>
-          <button type="button" class="pdf-modal__close" id="pdf-modal-close">ปิด</button>
-        </div>
-      </div>
-      <iframe class="pdf-modal__frame" id="pdf-modal-frame" title="เอกสาร PDF"></iframe>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
+  <script src="exhibition.js"></script>
 </body>
 </html>
