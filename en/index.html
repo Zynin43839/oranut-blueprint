@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RAG-Diary — Project exhibition</title>
+  <title>RAG-Diary · Project exhibition</title>
   <meta name="description" content="A six-room exhibition of RAG-Diary: a diary you can search by meaning, talk to, and see painted from its mood without sending text anywhere." />
   <link rel="canonical" href="https://oranut-blueprint.vercel.app/en/" />
-  <meta property="og:title" content="RAG-Diary — Project exhibition" />
+  <meta property="og:title" content="RAG-Diary · Project exhibition" />
   <meta property="og:description" content="Walk through the running system in six rooms, from 25 documents to a painting drawn on the server with nothing sent out." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://oranut-blueprint.vercel.app/en/" />
@@ -42,7 +42,7 @@
       <div class="wrap">
         <p class="kicker">Exhibition · A system that runs</p>
         <h1>A diary you can search<br />by meaning</h1>
-        <p class="lead">We remember the meaning but forget the words. Six rooms walk through the system that fixes that, from 25 documents to a painting drawn on the server with nothing sent out.</p>
+        <p class="lead">You remember what it meant but not the words you wrote it in. The six rooms below walk through the system that answers that, from 25 documents to a painting the server draws without sending anything out.</p>
         <ul class="chips">
           <li><b>25</b> documents</li>
           <li><b>18</b> FR + 8 NFR</li>
@@ -73,7 +73,7 @@
           <div>
             <p class="kicker">Room 02 · The problem</p>
             <h2>Words alone are not enough</h2>
-            <p class="lead">Type what you remember and compare the two ways in: matching words, and matching meaning. The results in this room are recorded from the demo; nothing leaves this page.</p>
+            <p class="lead">Type what you remember, then compare matching words with matching meaning. The results in this room were recorded from the demo, so nothing is fetched from outside this page.</p>
           </div>
           <span class="room-no">02 / 06</span>
         </div>
@@ -119,7 +119,7 @@
           <div>
             <p class="kicker">Room 03 · The desk</p>
             <h2>25 documents are working tools</h2>
-            <p class="lead">Pick a group and open a document. Below, one requirement is traced through: from the specification to a screen, an API endpoint and the test case that checks it.</p>
+            <p class="lead">Pick a group and open a document. Below, one requirement is traced from the screen that serves it, through the API endpoint, to the test case that checks it.</p>
           </div>
           <span class="room-no">03 / 06</span>
         </div>
@@ -139,7 +139,7 @@
 
         <div class="trace">
           <h3>Trace one requirement</h3>
-          <p class="note">Pick a requirement and see where it lands: a screen, an endpoint, a test case.</p>
+          <p class="note">Pick a requirement and follow it to the screen, the endpoint and the test case that cover it.</p>
           <div class="trace-row" id="trace-row" role="group" aria-label="Choose a requirement">
             <button type="button" data-fr="FR-01" aria-pressed="false">FR-01 Register</button>
             <button type="button" data-fr="FR-15" aria-pressed="false">FR-15 Isolate data</button>
@@ -157,7 +157,7 @@
           <div>
             <p class="kicker">Room 04 · The painting</p>
             <h2>A painting from the mood, with nothing sent out</h2>
-            <p class="lead">Pick a mood and an intensity and the painting changes. Every image in this room was rendered by the real endpoint (POST /notes/:id/image) on the demo account on 7 December 2026 — with no call to an AI provider.</p>
+            <p class="lead">Pick a mood and an intensity and the painting changes. Every image in this room was rendered by the real endpoint (POST /notes/:id/image) on the demo account on 7 December 2026, with no call to an AI provider.</p>
           </div>
           <span class="room-no">04 / 06</span>
         </div>
@@ -225,7 +225,7 @@
           <div>
             <p class="kicker">Room 05 · Proof</p>
             <h2>Claims settled by results</h2>
-            <p class="lead">Every number here comes from a real run, not an estimate: the quality gate, the browser suite, the unit tests and the two-account isolation test.</p>
+            <p class="lead">Every number here comes from a real run, not an estimate, including the quality gate, the browser suite, the unit tests and the two-account isolation test.</p>
           </div>
           <span class="room-no">05 / 06</span>
         </div>
@@ -239,7 +239,7 @@
 
         <div class="table-wrap">
           <table class="security">
-            <caption class="kicker" style="padding:14px 16px 0;text-align:left">Table 1 — Security results on production (27 Nov 2026)</caption>
+            <caption class="kicker" style="padding:14px 16px 0;text-align:left">Table 1 · Security results on production (27 Nov 2026)</caption>
             <thead>
               <tr><th scope="col">Test</th><th scope="col">Measured result</th></tr>
             </thead>
@@ -254,11 +254,11 @@
         </div>
 
         <ul class="limits">
-          <li><b>CSP is still Report-Only</b> — enforcing it with a nonce broke hydration on prerendered static pages, so the reason is recorded instead of forcing it.</li>
-          <li><b>No APM yet</b> — errors are read from function logs and the uptime probe; there is no per-route latency dashboard.</li>
-          <li><b>Not measured on physical devices</b> — tested on simulated engines, not on an iPhone, Android or a screen reader.</li>
-          <li><b>AI provider free tier</b> — some questions are slow or unanswered; the screen says to retry or keep writing.</li>
-          <li><b>Demo data is synthetic</b> — it is not real user data, and the shared account must not hold personal entries.</li>
+          <li><b>CSP is still Report-Only</b> because enforcing it with a nonce broke hydration on prerendered static pages, so the reason is recorded instead of forcing it.</li>
+          <li><b>No APM yet</b>, so errors are read from function logs and the uptime probe; there is no per-route latency dashboard.</li>
+          <li><b>Not measured on physical devices</b>, only on simulated engines, not on an iPhone, Android or a screen reader.</li>
+          <li><b>AI provider free tier</b> means some questions are slow or unanswered; the screen says to retry or keep writing.</li>
+          <li><b>Demo data is synthetic</b> and is not real user data, and the shared account must not hold personal entries.</li>
         </ul>
       </div>
     </section>
