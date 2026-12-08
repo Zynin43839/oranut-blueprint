@@ -66,7 +66,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
-.brand b { font-family: var(--serif); font-size: 20px; letter-spacing: -0.01em; }
+.brand b { font-family: var(--serif); font-size: 20px; letter-spacing: -0.01em; white-space: nowrap; }
 .brand span { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rust); }
 
 .floorplan { display: none; gap: 4px; margin-left: auto; }
@@ -102,6 +102,32 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (min-width: 1080px) {
   .floorplan { display: flex; margin-left: 8px; }
   .header-actions { margin-left: 8px; }
+}
+
+/* Mobile nav strip (audit item C): below 1080px the floorplan becomes a
+   horizontally scrollable single row under the header bar. CSS only. */
+@media (max-width: 1079.98px) {
+  .bar { flex-wrap: wrap; gap: 10px; }
+  .floorplan {
+    display: flex;
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 0 8px;
+  }
+  .floorplan::-webkit-scrollbar { display: none; }
+  .floorplan a {
+    flex: none;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 14px;
+  }
+  /* the sticky header is taller with the strip, so room anchors must clear it */
+  .room { scroll-margin-top: 128px; }
 }
 
 /* ---------- rooms ---------- */
